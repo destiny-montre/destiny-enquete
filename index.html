@@ -2,1022 +2,1132 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090711">
-<title>DESTINY — Le prix de tes choix</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Cinzel:wght@600;800&display=swap');
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090d">
+  <title>DESTINY — Le dernier choix</title>
 
-:root{
- --bg:#090711;
- --panel:#171222;
- --panel2:#21182d;
- --purple:#a855f7;
- --light:#d9b0ff;
- --white:#f8f2ff;
- --muted:#a99bb8;
- --red:#ff5478;
- --green:#5de5a0;
- --gold:#f3c969;
-}
-*{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--white);
- font-family:Inter,Arial,sans-serif;
- background-image:
- radial-gradient(ellipse at 80% 0%,#57217b35,transparent 40%),
- radial-gradient(ellipse at 0% 100%,#36145b25,transparent 45%);
- min-height:100vh;
-}
-header{
- height:70px;padding:0 6%;display:flex;align-items:center;
- justify-content:space-between;border-bottom:1px solid #ffffff15;
- background:#090710ed;position:sticky;top:0;z-index:10;
- backdrop-filter:blur(15px);
-}
-.logo{font-family:Cinzel,serif;font-size:23px;letter-spacing:5px}
-.logo span{color:var(--purple)}
-.header-info{font-size:10px;letter-spacing:2px;color:var(--muted)}
-main{max-width:950px;margin:auto;padding:25px 18px 70px}
-.hidden{display:none!important}
-.eyebrow{font-size:10px;font-weight:800;letter-spacing:3px;color:var(--light)}
-h1,h2,h3{font-family:Cinzel,serif}
-h1{font-size:clamp(38px,7vw,72px);line-height:1.1;margin:20px 0}
-h1 span{color:var(--purple)}
-h2{font-size:25px;margin:12px 0}
-p{color:#c9bfd5;line-height:1.8}
-button{
- cursor:pointer;border:1px solid var(--purple);
- background:var(--purple);color:white;padding:14px 18px;
- border-radius:7px;font-size:12px;font-weight:800;
- letter-spacing:1px;transition:.2s;
-}
-button:hover{transform:translateY(-2px);box-shadow:0 0 20px #a855f755}
-button:disabled{opacity:.35;cursor:not-allowed;transform:none;box-shadow:none}
-.secondary{background:transparent;color:var(--light)}
-.hero{text-align:center;padding:45px 8px 35px}
-.cube{
- width:105px;height:105px;margin:30px auto;border:1px solid var(--purple);
- transform:rotate(45deg);display:grid;place-items:center;
- box-shadow:0 0 45px #a855f755;
-}
-.cube span{transform:rotate(-45deg);font-family:Cinzel,serif;font-size:38px;color:var(--light)}
-.badge{display:inline-block;border:1px solid var(--purple);padding:7px 12px;color:var(--light);font-size:10px;letter-spacing:2px}
-.panel{
- background:linear-gradient(145deg,#191427,#0e0b17);
- border:1px solid #382849;border-radius:10px;padding:23px;
- margin:16px 0;box-shadow:0 15px 40px #0004;
-}
-.topline{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
-.progress{height:5px;background:#292133;border-radius:8px;overflow:hidden;margin:12px 0 20px}
-.progress div{height:100%;background:var(--purple);transition:.4s}
-.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:18px 0}
-.stat{background:#171222;border:1px solid #342442;padding:12px 9px;border-radius:7px}
-.stat small{display:block;color:var(--muted);font-size:9px;letter-spacing:1px}
-.stat strong{display:block;font-size:20px;margin-top:8px}
-.bar{height:5px;background:#30243c;border-radius:8px;margin-top:8px;overflow:hidden}
-.bar div{height:100%;background:var(--purple);transition:.3s}
-.green{color:var(--green)}.red{color:var(--red)}.purple{color:var(--light)}.gold{color:var(--gold)}
-.money{
- background:#171222;border:1px solid #49335c;padding:13px;
- border-radius:7px;display:flex;justify-content:space-between;align-items:center;
-}
-.story{
- background:#0b0911;border-left:3px solid var(--purple);
- padding:17px;white-space:pre-line;line-height:1.85;color:#d4c9df;
- margin:18px 0;font-size:14px;
-}
-.choice{
- display:block;width:100%;text-align:left;background:#171222;
- border:1px solid #40304e;padding:17px;margin:10px 0;
- border-radius:7px;color:white;letter-spacing:0;
-}
-.choice:hover{border-color:var(--purple)}
-.choice strong{display:block;margin-bottom:7px}
-.choice small{color:var(--muted);line-height:1.7}
-.question{font-size:18px;font-weight:800;line-height:1.6;margin:20px 0}
-.feedback{
- background:#21182d;border:1px solid #49345d;padding:17px;
- border-radius:8px;margin:15px 0;line-height:1.8;font-size:13px;
-}
-.feedback.success{border-color:var(--green)}
-.feedback.danger{border-color:var(--red)}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.actions button{flex:1}
-.tag{font-size:10px;letter-spacing:2px;color:var(--light);font-weight:800}
-.result-row{
- display:flex;justify-content:space-between;padding:12px 0;
- border-bottom:1px solid #ffffff13;font-size:13px;
-}
-footer{text-align:center;color:#71677e;font-size:10px;letter-spacing:3px;padding:25px}
-@media(max-width:600px){
- header{padding:0 15px}.logo{font-size:18px}.header-info{font-size:8px}
- main{padding:18px 12px 50px}.panel{padding:17px}
- .stats{grid-template-columns:repeat(3,1fr)}
- .stat strong{font-size:17px}
-}
-</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #09090d;
+      --panel: #12121a;
+      --panel-light: #191923;
+      --purple: #a56cff;
+      --purple-light: #c5a1ff;
+      --text: #f5f2fa;
+      --muted: #92909e;
+      --green: #63dba0;
+      --red: #ff6578;
+      --gold: #e8c77a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(116, 65, 185, .19), transparent 48%),
+        radial-gradient(ellipse at 90% 90%, rgba(75, 38, 125, .10), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .13;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+      z-index: 0;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      width: 100%;
+      padding: 27px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+
+    .logo {
+      font-family: 'Cinzel', serif;
+      font-size: 23px;
+      letter-spacing: 7px;
+      font-weight: 600;
+    }
+
+    .logo span {
+      color: var(--purple-light);
+    }
+
+    .header-label {
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    main {
+      width: min(850px, 90%);
+      margin: auto;
+      padding: 65px 0 80px;
+    }
+
+    .screen {
+      display: none;
+      animation: appear .5s ease both;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      color: var(--purple-light);
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    h1, h2 {
+      font-family: 'Cinzel', serif;
+      font-weight: 500;
+    }
+
+    h1 {
+      font-size: clamp(42px, 8vw, 76px);
+      line-height: 1.12;
+      letter-spacing: 2px;
+    }
+
+    h1 span {
+      color: var(--purple-light);
+    }
+
+    .intro-text {
+      max-width: 570px;
+      color: #b7b4c1;
+      font-size: 15px;
+      line-height: 1.9;
+      margin: 27px 0 35px;
+    }
+
+    .intro-note {
+      border-left: 2px solid var(--purple);
+      padding: 13px 18px;
+      color: #c9c4d2;
+      background: rgba(165,108,255,.06);
+      font-size: 13px;
+      line-height: 1.7;
+      margin-bottom: 35px;
+    }
+
+    .primary-btn {
+      border: 0;
+      border-radius: 4px;
+      padding: 17px 30px;
+      color: #100b19;
+      background: linear-gradient(110deg, #d0b1ff, #9c62ee);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: .25s;
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 35px rgba(165,108,255,.25);
+    }
+
+    .secondary-btn {
+      background: transparent;
+      color: var(--purple-light);
+      border: 1px solid rgba(197,161,255,.4);
+      margin-top: 15px;
+    }
+
+    .game-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .chapter-label {
+      color: var(--purple-light);
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .chapter-number {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .progress-track {
+      height: 3px;
+      background: rgba(255,255,255,.09);
+      margin-bottom: 40px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, #8950d7, #d0b1ff);
+      transition: width .5s ease;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 38px;
+    }
+
+    .stat {
+      background: rgba(255,255,255,.035);
+      border: 1px solid rgba(255,255,255,.07);
+      padding: 14px 12px;
+      border-radius: 5px;
+    }
+
+    .stat-name {
+      color: var(--muted);
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .stat-value {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 9px;
+    }
+
+    .stat-bar {
+      height: 3px;
+      background: rgba(255,255,255,.1);
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .stat-fill {
+      height: 100%;
+      background: var(--purple);
+      transition: width .4s;
+    }
+
+    .scenario-card {
+      background: linear-gradient(145deg, rgba(28,26,38,.96), rgba(17,17,25,.96));
+      border: 1px solid rgba(197,161,255,.15);
+      border-radius: 8px;
+      padding: clamp(23px, 5vw, 42px);
+      box-shadow: 0 25px 80px rgba(0,0,0,.2);
+    }
+
+    .scenario-category {
+      color: var(--purple-light);
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 17px;
+    }
+
+    .scenario-card h2 {
+      font-size: clamp(25px, 5vw, 37px);
+      line-height: 1.3;
+      margin-bottom: 18px;
+    }
+
+    .scenario-description {
+      color: #b9b5c2;
+      font-size: 14px;
+      line-height: 1.9;
+      margin-bottom: 28px;
+    }
+
+    .choices {
+      display: grid;
+      gap: 11px;
+    }
+
+    .choice {
+      width: 100%;
+      text-align: left;
+      color: var(--text);
+      padding: 18px 19px;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 5px;
+      background: rgba(255,255,255,.025);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      transition: .2s;
+    }
+
+    .choice:hover {
+      border-color: var(--purple);
+      background: rgba(165,108,255,.09);
+      transform: translateX(4px);
+    }
+
+    .choice:disabled {
+      cursor: default;
+      opacity: .65;
+      transform: none;
+    }
+
+    .choice-letter {
+      width: 29px;
+      height: 29px;
+      flex: 0 0 29px;
+      border: 1px solid rgba(197,161,255,.4);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--purple-light);
+      font-size: 11px;
+    }
+
+    .choice-text {
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .feedback {
+      display: none;
+      margin-top: 22px;
+      padding: 19px;
+      background: rgba(165,108,255,.07);
+      border-left: 2px solid var(--purple);
+      animation: appear .35s ease both;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .feedback-title {
+      color: var(--purple-light);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    .feedback p {
+      color: #d0cbd8;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .continue-wrap {
+      display: none;
+      margin-top: 22px;
+      text-align: right;
+    }
+
+    .continue-wrap.show {
+      display: block;
+    }
+
+    .delayed-message {
+      display: none;
+      margin: 0 0 22px;
+      padding: 15px 18px;
+      border: 1px solid rgba(232,199,122,.3);
+      background: rgba(232,199,122,.06);
+      border-radius: 4px;
+      color: #e8d9b2;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .delayed-message.show {
+      display: block;
+    }
+
+    .result-screen {
+      text-align: center;
+      padding: 25px 0;
+    }
+
+    .result-symbol {
+      width: 90px;
+      height: 90px;
+      border: 1px solid rgba(197,161,255,.5);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 30px;
+      color: var(--purple-light);
+      font-size: 34px;
+      box-shadow: 0 0 50px rgba(165,108,255,.12);
+    }
+
+    .result-screen.lost .result-symbol {
+      color: var(--red);
+      border-color: rgba(255,101,120,.5);
+      box-shadow: 0 0 50px rgba(255,101,120,.1);
+    }
+
+    .result-screen h1 {
+      font-size: clamp(45px, 9vw, 75px);
+      margin-bottom: 20px;
+    }
+
+    .result-screen.lost h1 {
+      color: var(--red);
+    }
+
+    .result-description {
+      max-width: 570px;
+      margin: 0 auto 27px;
+      color: #bdb8c7;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .draw-message {
+      max-width: 570px;
+      margin: 25px auto;
+      padding: 24px;
+      border: 1px solid rgba(232,199,122,.4);
+      background: linear-gradient(135deg, rgba(232,199,122,.10), rgba(165,108,255,.08));
+      border-radius: 6px;
+    }
+
+    .draw-message strong {
+      display: block;
+      color: var(--gold);
+      font-family: 'Cinzel', serif;
+      font-size: 19px;
+      line-height: 1.6;
+      font-weight: 500;
+    }
+
+    .draw-message p {
+      color: #c8c0ce;
+      font-size: 12px;
+      line-height: 1.7;
+      margin-top: 10px;
+    }
+
+    .final-score {
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 1px;
+      margin: 25px 0;
+    }
+
+    .final-score strong {
+      color: var(--text);
+      font-size: 25px;
+      display: block;
+      margin-top: 7px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #686574;
+      font-size: 9px;
+      letter-spacing: 3px;
+      border-top: 1px solid rgba(255,255,255,.06);
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 22px 6%;
+      }
+
+      .logo {
+        font-size: 19px;
+      }
+
+      .header-label {
+        font-size: 8px;
+        letter-spacing: 1px;
+      }
+
+      main {
+        padding: 45px 0 60px;
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .scenario-card {
+        padding: 23px 18px;
+      }
+
+      .choice {
+        padding: 15px 13px;
+      }
+    }
+  </style>
 </head>
+
 <body>
+<div class="app">
 
-<header>
- <div class="logo">DESTINY<span>™</span></div>
- <div class="header-info">LE PRIX DE TES CHOIX</div>
-</header>
+  <header>
+    <div class="logo">DESTINY<span>.</span></div>
+    <div class="header-label">Control Your Destiny</div>
+  </header>
 
-<main>
+  <main>
 
-<!-- ACCUEIL -->
-<section id="intro" class="hero">
- <div class="eyebrow">UNE EXPÉRIENCE SUR LA VIE</div>
- <div class="cube"><span>D</span></div>
- <div class="badge">EXPÉRIENCE CONFIDENTIELLE — 001</div>
- <h1>LE PRIX<br><span>DE TES CHOIX.</span></h1>
- <p>
- Tu as 18 ans. Tu commences une nouvelle étape de ta vie.
- Tu disposes de 600 euros, de projets et de personnes sur qui compter.
- Mais pendant les 30 prochains jours, chaque décision pourra changer ton avenir.
- </p>
- <p><strong>Tu ne connais pas les conséquences. Tu devras les assumer.</strong></p>
- <p style="font-size:11px;letter-spacing:2px">30 JOURS • 30 SITUATIONS • UNE SEULE VIE</p>
- <button onclick="newGame()">COMMENCER L'EXPÉRIENCE →</button>
- <br><br>
- <button class="secondary hidden" id="resume" onclick="resumeGame()">REPRENDRE MA PARTIE</button>
- <p style="font-size:10px;color:var(--muted)">DESTINY — CONTROL YOUR DESTINY</p>
-</section>
+    <!-- ACCUEIL -->
+    <section class="screen active" id="home">
+      <div class="eyebrow">Une expérience interactive</div>
 
-<!-- JEU -->
-<section id="game" class="hidden">
+      <h1>Chaque choix<br>écrit <span>ton destin.</span></h1>
 
- <div class="topline">
-  <span>DOSSIER PERSONNEL</span>
-  <span id="dayLabel">JOUR 01 / 30</span>
- </div>
- <div class="progress"><div id="progressBar"></div></div>
+      <p class="intro-text">
+        La vie est une succession de décisions. Certaines semblent insignifiantes,
+        d'autres peuvent tout changer. Mais chaque décision a des conséquences,
+        parfois immédiates, parfois beaucoup plus tard.
+        <br><br>
+        Tu vas être confronté à 7 situations inspirées de la vie quotidienne.
+        À toi de faire les bons choix.
+      </p>
 
- <div class="stats" id="stats"></div>
+      <div class="intro-note">
+        Attention : tes décisions auront un impact sur la suite de l'expérience.
+        Certaines conséquences ne se révéleront que plusieurs situations plus tard.
+      </div>
 
- <div class="money">
-  <span class="tag">ARGENT DISPONIBLE</span>
-  <strong class="green" id="money">600 €</strong>
- </div>
+      <button class="primary-btn" onclick="startGame()">Commencer l'expérience</button>
+    </section>
 
- <div class="panel">
-  <div class="tag" id="category">ÉVÉNEMENT</div>
-  <h2 id="eventTitle"></h2>
-  <div class="topline">
-   <span id="eventDate"></span>
-   <span id="eventNumber"></span>
-  </div>
-  <div class="story" id="story"></div>
-  <div class="question" id="question"></div>
-  <div id="choices"></div>
- </div>
+    <!-- JEU -->
+    <section class="screen" id="game">
 
- <div id="feedback" class="feedback hidden"></div>
+      <div class="game-top">
+        <div class="chapter-label" id="chapter-category">Situation 01</div>
+        <div class="chapter-number" id="chapter-number">01 / 07</div>
+      </div>
 
- <div class="actions">
-  <button id="nextBtn" class="hidden" onclick="nextDay()">JOUR SUIVANT →</button>
- </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress"></div>
+      </div>
 
- <div class="topline">
-  <span id="gameStatus">TES DÉCISIONS SONT DÉFINITIVES.</span>
-  <span id="pendingCount"></span>
- </div>
-</section>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-name">Confiance</div>
+          <div class="stat-value" id="trust-value">70</div>
+          <div class="stat-bar"><div class="stat-fill" id="trust-bar"></div></div>
+        </div>
 
-<!-- FIN -->
-<section id="ending" class="hero hidden">
- <div class="eyebrow">EXPÉRIENCE TERMINÉE</div>
- <div class="cube"><span>D</span></div>
- <h1>TON<br><span>VERDICT.</span></h1>
- <div class="panel">
-  <h2 id="endTitle"></h2>
-  <p id="endText"></p>
-  <div class="stats" id="endStats"></div>
-  <div class="result-row"><span>Argent restant</span><strong id="endMoney"></strong></div>
-  <div class="result-row"><span>Décisions prises</span><strong id="endChoices"></strong></div>
-  <div class="result-row"><span>Événements subis</span><strong id="endEvents"></strong></div>
-  <div class="result-row"><span>Score final</span><strong id="endScore"></strong></div>
- </div>
- <div class="panel" style="text-align:left">
-  <div class="tag">LES CHOIX QUI ONT MARQUÉ TON HISTOIRE</div>
-  <div id="history"></div>
- </div>
- <button onclick="resetGame()">RECOMMENCER UNE PARTIE</button>
-</section>
+        <div class="stat">
+          <div class="stat-name">Énergie</div>
+          <div class="stat-value" id="energy-value">70</div>
+          <div class="stat-bar"><div class="stat-fill" id="energy-bar"></div></div>
+        </div>
 
-</main>
+        <div class="stat">
+          <div class="stat-name">Finances</div>
+          <div class="stat-value" id="money-value">70</div>
+          <div class="stat-bar"><div class="stat-fill" id="money-bar"></div></div>
+        </div>
 
-<footer>DESTINY™ — CONTROL YOUR DESTINY</footer>
+        <div class="stat">
+          <div class="stat-name">Avenir</div>
+          <div class="stat-value" id="future-value">70</div>
+          <div class="stat-bar"><div class="stat-fill" id="future-bar"></div></div>
+        </div>
+      </div>
+
+      <div class="delayed-message" id="delayed-message"></div>
+
+      <div class="scenario-card">
+        <div class="scenario-category" id="scenario-category"></div>
+        <h2 id="scenario-title"></h2>
+        <p class="scenario-description" id="scenario-description"></p>
+
+        <div class="choices" id="choices"></div>
+
+        <div class="feedback" id="feedback">
+          <div class="feedback-title">Conséquence de ton choix</div>
+          <p id="feedback-text"></p>
+        </div>
+
+        <div class="continue-wrap" id="continue-wrap">
+          <button class="primary-btn" onclick="nextSituation()" id="continue-btn">
+            Situation suivante
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VICTOIRE -->
+    <section class="screen result-screen" id="won">
+      <div class="result-symbol">✦</div>
+      <div class="eyebrow">DESTINY — Résultat final</div>
+      <h1>WIN</h1>
+
+      <p class="result-description">
+        Félicitations ! Tu as su prendre les bonnes décisions.
+        Tu as réussi à préserver ton équilibre et à construire ton avenir.
+        Chaque choix compte, et tu viens de le démontrer.
+      </p>
+
+      <div class="draw-message">
+        <strong>Vous êtes automatiquement inscrit au tirage au sort pour tenter de gagner une montre DESTINY.</strong>
+        <p>Merci d'avoir participé à l'expérience DESTINY.</p>
+      </div>
+
+      <div class="final-score">
+        TON SCORE FINAL
+        <strong id="win-score">0 / 100</strong>
+      </div>
+
+      <button class="primary-btn" onclick="restartGame()">Rejouer</button>
+    </section>
+
+    <!-- DEFAITE -->
+    <section class="screen result-screen lost" id="lost">
+      <div class="result-symbol">×</div>
+      <div class="eyebrow">DESTINY — Résultat final</div>
+      <h1>LOSE</h1>
+
+      <p class="result-description" id="lost-description">
+        Tes décisions ont fini par avoir des conséquences trop importantes.
+        Tu n'as pas réussi à maintenir ton équilibre.
+      </p>
+
+      <div class="final-score">
+        TON SCORE FINAL
+        <strong id="lost-score">0 / 100</strong>
+      </div>
+
+      <p class="result-description">
+        Chaque choix est une nouvelle opportunité. Rien ne t'empêche de recommencer.
+      </p>
+
+      <button class="primary-btn" onclick="restartGame()">Réessayer</button>
+    </section>
+
+  </main>
+
+  <footer>
+    DESTINY © 2026 — CONTROL YOUR DESTINY
+  </footer>
+
+</div>
 
 <script>
-/* =====================================
-   CONFIGURATION DU JEU
-===================================== */
-
-const statNames=[
- "RELATIONS",
- "AVENIR",
- "FINANCES",
- "CONFIANCE",
- "BIEN-ÊTRE"
-];
-
-const initialState=()=>({
- day:0,
- stats:[70,50,60,70,75],
- money:600,
- flags:{},
- pending:[],
- history:[],
- completed:false,
- eliminated:false,
- reason:"",
- events:0
-});
-
-let state=initialState();
-let answered=false;
-
-const scenarios=[
-
-{
-cat:"AMITIÉ",
-title:"LE COUP DE FIL",
-date:"LUNDI — 20H15",
-story:`Ton meilleur ami traverse une période difficile.
-Il vient de perdre son travail et t'appelle pour parler.
-
-Tu avais prévu une soirée avec tes autres amis depuis plusieurs semaines.
-
-Il insiste : il a vraiment besoin de toi.`,
-question:"Que fais-tu ?",
-options:[
-{
-title:"ANNULER TA SOIRÉE",
-desc:"Tu prends le temps de l'écouter.",
-effect:"Tu renforces votre relation, mais tu sacrifies ta soirée.",
-stats:[18,0,0,12,-3],
-flags:{helpedFriend:true}
-},
-{
-title:"IGNORER SON APPEL",
-desc:"Tu profites de ta soirée.",
-effect:"Tu passes une bonne soirée, mais ton ami se sent abandonné.",
-stats:[-16,0,0,-12,5],
-flags:{ignoredFriend:true}
-},
-{
-title:"LUI PROMETTRE DE RAPPELER DEMAIN",
-desc:"Tu repousses la conversation.",
-effect:"Tu gagnes du temps, mais ton ami doute de ta disponibilité.",
-stats:[-6,0,0,-5,2],
-flags:{delayedFriend:true}
-}
-]
-},
-
-{
-cat:"ARGENT",
-title:"300 EUROS",
-date:"MARDI — 14H30",
-story:`Tu viens de recevoir 300 euros.
-
-Tu voulais les économiser pour financer ton permis et tes projets.
-
-Mais une paire de chaussures à 220 euros te fait vraiment envie.
-Elle est disponible uniquement aujourd'hui.`,
-question:"Quelle est ta décision ?",
-options:[
-{
-title:"ACHETER LES CHAUSSURES",
-desc:"Tu te fais plaisir immédiatement.",
-effect:"Tu dépenses une grande partie de ton budget.",
-stats:[0,-5,-25,0,8],
-money:-220,
-flags:{boughtShoes:true}
-},
-{
-title:"ÉCONOMISER LES 300 EUROS",
-desc:"Tu privilégies ton projet.",
-effect:"Tu renforces ta sécurité financière.",
-stats:[0,12,18,0,-2],
-money:0,
-flags:{savedMoney:true}
-},
-{
-title:"DÉPENSER 100 EUROS",
-desc:"Tu trouves un compromis.",
-effect:"Tu profites sans sacrifier toute ton épargne.",
-stats:[0,5,5,0,5],
-money:-100
-}
-]
-},
-
-{
-cat:"ÉTUDES",
-title:"LE DERNIER SOIR",
-date:"MERCREDI — 21H00",
-story:`Tu as un examen important demain.
-
-Tu n'as pas suffisamment révisé.
-
-Tes amis t'invitent à une soirée qui promet d'être mémorable.
-Tu sais que cette soirée ne se reproduira peut-être pas.`,
-question:"Tu choisis quoi ?",
-options:[
-{
-title:"RESTER RÉVISER",
-desc:"Tu fais passer ton avenir en priorité.",
-effect:"Tu améliores tes chances de réussite, mais tu accumules de la fatigue.",
-stats:[0,18,0,5,-12],
-flags:{studied:true}
-},
-{
-title:"PARTIR À LA SOIRÉE",
-desc:"Tu privilégies le moment présent.",
-effect:"Tu profites de la soirée, mais tu risques de rater ton examen.",
-stats:[8,-20,-3,0,12],
-flags:{skippedExam:true}
-},
-{
-title:"RÉVISER DEUX HEURES PUIS SORTIR",
-desc:"Tu essaies de gérer les deux.",
-effect:"Tu limites les dégâts sans être parfaitement préparé.",
-stats:[5,5,0,0,3],
-flags:{partialStudy:true}
-}
-]
-},
-
-{
-cat:"CONFIANCE",
-title:"LE SECRET",
-date:"JEUDI — 18H20",
-story:`Un ami te confie quelque chose de très personnel.
-
-Le lendemain, quelqu'un te pose exactement la question qui permettrait de révéler son secret.
-
-Tu pourrais gagner la confiance d'une autre personne en parlant.`,
-question:"Que fais-tu ?",
-options:[
-{
-title:"GARDER LE SECRET",
-desc:"Tu respectes sa confiance.",
-effect:"Tu protèges une relation importante.",
-stats:[10,0,0,18,0],
-flags:{keptSecret:true}
-},
-{
-title:"RACONTER LA VÉRITÉ",
-desc:"Tu obtiens l'approbation des autres.",
-effect:"La confidence circule et ton ami découvre ton geste.",
-stats:[-20,0,0,-25,2],
-flags:{revealedSecret:true}
-},
-{
-title:"CHANGER DE SUJET",
-desc:"Tu évites de trahir ton ami.",
-effect:"Tu conserves ta discrétion sans créer de conflit.",
-stats:[5,0,0,10,0]
-}
-]
-},
-
-{
-cat:"RÉSEAUX SOCIAUX",
-title:"LA VIDÉO",
-date:"VENDREDI — 22H40",
-story:`Une vidéo humiliante d'un camarade circule dans un groupe.
-
-Elle est déjà partagée des centaines de fois.
-
-Tes amis se moquent de lui.
-Quelqu'un te demande de repartager la vidéo.`,
-question:"Comment réagis-tu ?",
-options:[
-{
-title:"DÉFENDRE LA PERSONNE",
-desc:"Tu prends position publiquement.",
-effect:"Tu protèges la victime, mais tu t'exposes aux critiques.",
-stats:[8,0,0,12,0],
-flags:{defendedVictim:true}
-},
-{
-title:"REPARTAGER LA VIDÉO",
-desc:"Tu suis le mouvement.",
-effect:"La situation s'aggrave et ta réputation se dégrade.",
-stats:[-12,0,0,-18,-3],
-flags:{sharedVideo:true}
-},
-{
-title:"NE RIEN FAIRE",
-desc:"Tu restes en retrait.",
-effect:"Tu évites le conflit, mais tu ne changes rien à la situation.",
-stats:[0,0,0,-2,0]
-}
-]
-},
-
-{
-cat:"FAMILLE",
-title:"LE RENDEZ-VOUS",
-date:"SAMEDI — 12H00",
-story:`Ta famille organise un repas important.
-Tu avais promis de venir.
-
-Au même moment, une opportunité professionnelle intéressante se présente.
-
-Il faut donner une réponse rapidement.`,
-question:"Quelle priorité choisis-tu ?",
-options:[
-{
-title:"RESPECTER TA PROMESSE",
-desc:"Tu tiens ton engagement.",
-effect:"Tu renforces les liens avec tes proches.",
-stats:[14,0,0,8,2],
-flags:{familyFirst:true}
-},
-{
-title:"ACCEPTER L'OPPORTUNITÉ",
-desc:"Tu investis dans ton avenir.",
-effect:"Tu gagnes une chance professionnelle, mais tu déçois tes proches.",
-stats:[-12,18,5,0,-4],
-flags:{careerOpportunity:true}
-},
-{
-title:"NÉGOCIER UN AUTRE HORAIRE",
-desc:"Tu cherches une solution.",
-effect:"Tu peux préserver les deux, mais tu prends un risque.",
-stats:[4,5,0,0,-2],
-flags:{negotiatedFamily:true}
-}
-]
-},
-
-{
-cat:"TOI-MÊME",
-title:"LA DERNIÈRE DÉCISION",
-date:"DIMANCHE — 23H00",
-story:`Tu regardes les derniers mois de ta vie.
-
-Tu as parfois dit oui pour faire plaisir.
-Tu as laissé passer des occasions.
-Tu as parfois blessé des gens.
-
-Aujourd'hui, une nouvelle possibilité se présente : repartir sur de nouvelles bases.`,
-question:"Comment envisages-tu la suite ?",
-options:[
-{
-title:"PRENDRE TES RESPONSABILITÉS",
-desc:"Tu construis un nouveau départ.",
-effect:"Tu assumes ton passé et tu investis dans ton équilibre.",
-stats:[5,10,5,12,15]
-},
-{
-title:"CONTINUER COMME AVANT",
-desc:"Tu refuses de changer tes habitudes.",
-effect:"Les mêmes difficultés risquent de se répéter.",
-stats:[-5,-10,-5,-5,-12]
-},
-{
-title:"TOUT CHANGER",
-desc:"Tu prends un nouveau départ radical.",
-effect:"Tu gagnes en autonomie, mais tu risques de perdre des relations.",
-stats:[-10,15,-3,3,5]
-}
-]
-}
-
-];
-
-/* =====================================
-   ÉVÉNEMENTS DU QUOTIDIEN
-===================================== */
-
-const dailyEvents=[
-{
-day:7,
-title:"UNE FACTURE INATTENDUE",
-text:"Tu reçois une facture de 180 euros que tu avais oubliée.",
-options:[
-{title:"PAYER IMMÉDIATEMENT",desc:"Tu règles la facture.",money:-180,stats:[0,0,0,5,-2]},
-{title:"DEMANDER UN DÉLAI",desc:"Tu demandes un échéancier.",money:0,stats:[0,0,-5,-3,0]},
-{title:"IGNORER LA FACTURE",desc:"Tu repousses le problème.",money:0,stats:[0,0,-15,-10,-5],flag:"ignoredBill"}
-]
-},
-{
-day:10,
-title:"UNE OPPORTUNITÉ",
-text:"Une entreprise te propose un entretien pour un poste intéressant. Mais tu dois te libérer rapidement.",
-options:[
-{title:"ACCEPTER",desc:"Tu prépares ton entretien.",stats:[0,15,0,5,-5],flag:"jobInterview"},
-{title:"REFUSER",desc:"Tu préfères garder ton organisation.",stats:[0,-5,0,0,5]},
-{title:"DEMANDER UN AUTRE CRÉNEAU",desc:"Tu essaies de négocier.",stats:[0,8,0,0,-2]}
-]
-},
-{
-day:14,
-title:"UN AMI DANS LE BESOIN",
-text:"Un proche te demande de lui prêter 150 euros. Il promet de te rembourser rapidement.",
-options:[
-{title:"PRÊTER L'ARGENT",desc:"Tu lui fais confiance.",money:-150,stats:[12,0,-5,8,0],flag:"loanedMoney"},
-{title:"REFUSER POLIMENT",desc:"Tu protèges ton budget.",money:0,stats:[-3,0,5,2,0]},
-{title:"PRÊTER 50 EUROS",desc:"Tu aides selon tes moyens.",money:-50,stats:[5,0,0,5,0]}
-]
-},
-{
-day:18,
-title:"LE RETOUR DE TON PASSÉ",
-text:"Une personne que tu as déçue revient te parler. Elle souhaite obtenir des explications.",
-options:[
-{title:"RECONNAÎTRE TES ERREURS",desc:"Tu assumes tes actes.",stats:[8,0,0,15,0]},
-{title:"TE JUSTIFIER",desc:"Tu expliques ton point de vue.",stats:[0,0,0,-5,0]},
-{title:"IGNORER LE MESSAGE",desc:"Tu refuses la discussion.",stats:[-10,0,0,-12,2]}
-]
-},
-{
-day:22,
-title:"LA DÉPENSE MÉDICALE",
-text:"Tu dois faire face à une dépense imprévue de 120 euros.",
-options:[
-{title:"PAYER",desc:"Tu règles la dépense.",money:-120,stats:[0,0,0,5,-2]},
-{title:"DEMANDER DE L'AIDE",desc:"Tu demandes un soutien à un proche.",money:-40,stats:[5,0,0,-2,0]},
-{title:"REPORTER",desc:"Tu repousses le paiement.",money:0,stats:[0,0,-10,-5,-5]}
-]
-},
-{
-day:26,
-title:"UNE NOUVELLE CHANCE",
-text:"Une nouvelle opportunité se présente. Tu peux reprendre un projet que tu avais abandonné.",
-options:[
-{title:"SAISIR L'OPPORTUNITÉ",desc:"Tu prends un risque pour avancer.",money:-50,stats:[0,18,-5,8,-5]},
-{title:"ATTENDRE",desc:"Tu préfères réfléchir.",stats:[0,-3,0,0,3]},
-{title:"ABANDONNER",desc:"Tu choisis la sécurité.",stats:[0,-10,0,-2,5]}
-]
-}
-];
-
-/* =====================================
-   OUTILS
-===================================== */
-
-const $=id=>document.getElementById(id);
-
-function clamp(v){
- return Math.max(0,Math.min(100,v));
-}
-
-function save(){
- localStorage.setItem("destiny_life_save",JSON.stringify(state));
-}
-
-function load(){
- try{
-  const s=JSON.parse(localStorage.getItem("destiny_life_save"));
-  if(s && Array.isArray(s.stats))state=s;
- }catch(e){
-  localStorage.removeItem("destiny_life_save");
- }
-}
-
-function show(id){
- ["intro","game","ending"].forEach(x=>$(x).classList.add("hidden"));
- $(id).classList.remove("hidden");
-}
-
-/* =====================================
-   DÉMARRAGE
-===================================== */
-
-function newGame(){
- if(state.day>0&&!state.completed){
-  if(!confirm("Recommencer ta partie ? Toute la progression sera perdue."))return;
- }
- state=initialState();
- save();
- show("game");
- renderDay();
-}
-
-function resumeGame(){
- show("game");
- renderDay();
-}
-
-function resetGame(){
- if(!confirm("Effacer la partie et recommencer ?"))return;
- localStorage.removeItem("destiny_life_save");
- state=initialState();
- $("resume").classList.add("hidden");
- show("intro");
-}
-
-/* =====================================
-   STATISTIQUES
-===================================== */
-
-function updateStats(){
- $("stats").innerHTML=state.stats.map((v,i)=>`
- <div class="stat">
-  <small>${statNames[i]}</small>
-  <strong class="${v<25?"red":v>65?"green":"purple"}">${v}</strong>
-  <div class="bar"><div style="width:${v}%"></div></div>
- </div>
- `).join("");
-
- $("money").textContent=state.money.toLocaleString("fr-FR")+" €";
- $("money").className=state.money<150?"red":"green";
- $("pendingCount").textContent=state.pending.length?
- state.pending.length+" événement(s) en attente":"";
-}
-
-/* =====================================
-   CONSÉQUENCES DIFFÉRÉES
-===================================== */
-
-function schedule(day,title,text,stats,money=0){
- state.pending.push({day,title,text,stats,money});
-}
-
-function applyPending(){
- let messages=[];
- const due=state.pending.filter(e=>e.day===state.day+1);
- state.pending=state.pending.filter(e=>e.day!==state.day+1);
-
- due.forEach(e=>{
-  e.stats.forEach((v,i)=>{
-   state.stats[i]=clamp(state.stats[i]+v);
-  });
-  state.money+=e.money;
-  messages.push(e.title+": "+e.text);
-  state.events++;
- });
-
- return messages;
-}
-
-function prepareConsequences(){
- const f=state.flags;
- const d=state.day;
-
- if(d===3&&f.ignoredFriend){
-  schedule(16,"LE RETOUR DE TON AMI",
-  "Ton ami refuse de te rendre un service. Il n'a pas oublié ton absence.",
-  [-12,0,0,-8,0]);
- }
-
- if(d===3&&f.delayedFriend){
-  schedule(8,"UN MESSAGE",
-  "Ton ami te rappelle que tu n'as jamais rappelé.",
-  [-6,0,0,-4,0]);
- }
-
- if(d===4&&f.boughtShoes){
-  schedule(9,"UNE DÉPENSE OUBLIÉE",
-  "Une facture imprévue arrive alors que ton budget est déjà serré.",
-  [0,0,-10,0,-3],-100);
- }
-
- if(d===4&&f.savedMoney){
-  schedule(20,"UNE BONNE SURPRISE",
-  "Ton épargne te permet de faire face à un imprévu.",
-  [0,0,8,0,3]);
- }
-
- if(d===5&&f.skippedExam){
-  schedule(11,"LE RÉSULTAT DE L'EXAMEN",
-  "Tu apprends que tu as raté ton examen.",
-  [0,-15,0,-5,-5]);
- }
-
- if(d===6&&f.revealedSecret){
-  schedule(13,"LA CONFIDENCE",
-  "Ton ami apprend que tu as révélé son secret.",
-  [-15,0,0,-12,-3]);
- }
-
- if(d===7&&f.sharedVideo){
-  schedule(15,"LA VIDÉO CIRCULE",
-  "La personne humiliée découvre ton implication.",
-  [-8,0,0,-12,0]);
- }
-
- if(d===10&&f.jobInterview){
-  schedule(17,"LA RÉPONSE DE L'ENTREPRISE",
-  "L'entreprise te propose un contrat.",
-  [0,15,0,8,0],100);
- }
-
- if(d===14&&f.loanedMoney){
-  schedule(24,"LE REMBOURSEMENT",
-  "Ton ami te rembourse une partie de l'argent prêté.",
-  [5,0,5,5,0],100);
- }
-
- if(d===14&&f.ignoredBill){
-  schedule(21,"PÉNALITÉS",
-  "La facture ignorée entraîne des frais supplémentaires.",
-  [0,0,-15,-5,-5],-50);
- }
-
- if(d===6&&f.familyFirst){
-  schedule(25,"UN SOUTIEN",
-  "Ta famille te propose son aide pour un projet important.",
-  [10,8,0,8,5]);
- }
-
- if(d===6&&f.careerOpportunity){
-  schedule(19,"LE NOUVEAU CONTRAT",
-  "L'opportunité professionnelle commence à porter ses fruits.",
-  [0,12,10,5,-3]);
- }
-}
-
-/* =====================================
-   AFFICHAGE DES JOURNÉES
-===================================== */
-
-function renderDay(){
- if(state.day>=30){
-  endGame();
-  return;
- }
-
- answered=false;
- updateStats();
-
- const number=state.day+1;
- $("dayLabel").textContent="JOUR "+String(number).padStart(2,"0")+" / 30";
- $("progressBar").style.width=(state.day/30*100)+"%";
-
- $("feedback").classList.add("hidden");
- $("nextBtn").classList.add("hidden");
-
- let daily=dailyEvents.find(e=>e.day===number);
- let scenario=scenarios[state.day%scenarios.length];
-
- let title=scenario.title;
- let story=scenario.story;
- let category=scenario.cat;
- let question=scenario.question;
- let options=scenario.options;
-
- if(daily){
-  title=daily.title;
-  story=daily.text;
-  category="IMPRÉVU";
-  question="Comment réagis-tu ?";
-  options=daily.options.map(o=>({
-   title:o.title,
-   desc:o.desc,
-   effect:o.desc,
-   stats:o.stats,
-   money:o.money||0,
-   flags:o.flag?{[o.flag]:true}:{}
-  }));
- }
-
- $("category").textContent=category;
- $("eventTitle").textContent=title;
- $("eventDate").textContent="JOUR "+number;
- $("eventNumber").textContent="ÉVÉNEMENT "+String(number).padStart(2,"0");
- $("story").textContent=story;
- $("question").textContent=question;
-
- $("choices").innerHTML="";
- options.forEach((o,i)=>{
-  let b=document.createElement("button");
-  b.className="choice";
-  b.innerHTML=`<strong>${String.fromCharCode(65+i)} — ${o.title}</strong><small>${o.desc}</small>`;
-  b.onclick=()=>choose(i,options);
-  $("choices").appendChild(b);
- });
-
- $("gameStatus").textContent="TES DÉCISIONS SONT DÉFINITIVES.";
-}
-
-/* =====================================
-   CHOIX DU JOUEUR
-===================================== */
-
-function choose(index,options){
- if(answered)return;
- answered=true;
-
- const option=options[index];
- const previousMoney=state.money;
-
- option.stats.forEach((v,i)=>{
-  state.stats[i]=clamp(state.stats[i]+v);
- });
-
- state.money+=option.money||0;
- state.money=Math.max(0,state.money);
-
- if(option.flags)Object.assign(state.flags,option.flags);
-
- prepareConsequences();
-
- const delayed=applyPending();
- state.day++;
- state.events++;
-
- state.history.push({
-  day:state.day,
-  title:$("eventTitle").textContent,
-  choice:option.title,
-  effect:option.effect
- });
-
- let changes=option.stats.map((v,i)=>{
-  if(v===0)return "";
-  return statNames[i]+" "+(v>0?"+":"")+v;
- }).filter(Boolean);
-
- let message=`<div class="tag">DÉCISION ENREGISTRÉE</div>
- <h3>${option.title}</h3>
- <p>${option.effect}</p>
- <p><strong>Conséquences immédiates :</strong><br>
- ${changes.length?changes.join(" · "):"Aucune modification de statistiques."}
- </p>`;
-
- if(option.money){
-  message+=`<p><strong>Argent :</strong> ${option.money>0?"+":""}${option.money} €</p>`;
- }
-
- if(delayed.length){
-  message+=`<p class="gold"><strong>CONSÉQUENCES DE TES ANCIENS CHOIX</strong><br>${delayed.join("<br>")}</p>`;
- }
-
- let crisis=checkDefeat();
-
- if(crisis){
-  message+=`<p class="red"><strong>ÉLIMINATION — ${crisis}</strong></p>`;
-  state.eliminated=true;
-  state.reason=crisis;
- }
-
- $("choices").querySelectorAll("button").forEach(b=>b.disabled=true);
- $("feedback").innerHTML=message;
- $("feedback").classList.remove("hidden");
- $("feedback").classList.toggle("danger",!!crisis);
- $("feedback").classList.toggle("success",!crisis);
-
- $("nextBtn").classList.remove("hidden");
- $("nextBtn").textContent=crisis?"VOIR MON VERDICT →":"CONTINUER →";
-
- if(crisis){
-  $("nextBtn").onclick=endGame;
- }
-
- updateStats();
- save();
-}
-
-/* =====================================
-   CONDITIONS DE DÉFAITE
-===================================== */
-
-function checkDefeat(){
- const names=[
-  "Relations",
-  "Avenir",
-  "Finances",
-  "Confiance",
-  "Bien-être"
- ];
-
- const critical=state.stats.findIndex(v=>v<=0);
-
- if(critical>=0){
-  return names[critical]+" à zéro. Ta situation est devenue critique.";
- }
-
- if(state.money<0){
-  return "Tu ne peux plus faire face à tes dépenses.";
- }
-
- if(state.stats[2]<=5&&state.money<100){
-  return "Ta situation financière est devenue insoutenable.";
- }
-
- if(state.stats[4]<10&&state.stats[3]<10){
-  return "Tu as perdu tous tes repères et ton équilibre.";
- }
-
- return null;
-}
-
-/* =====================================
-   JOUR SUIVANT
-===================================== */
-
-function nextDay(){
- if(state.eliminated){
-  endGame();
-  return;
- }
-
- $("nextBtn").classList.add("hidden");
- renderDay();
-}
-
-/* =====================================
-   CALCUL DU SCORE FINAL
-===================================== */
-
-function calculateScore(){
- const weights=[1.1,1.3,1.1,1,1.2];
- let total=0;
-
- state.stats.forEach((v,i)=>{
-  total+=v*weights[i];
- });
-
- let financialBonus=Math.min(100,state.money/10);
- total+=financialBonus;
-
- return Math.round(total/5);
-}
-
-function endGame(){
- state.completed=true;
- save();
-
- show("ending");
-
- const score=calculateScore();
- let title,text;
-
- if(state.eliminated){
-  title="TU AS PERDU.";
-  text="Ton parcours s'est arrêté avant le trentième jour. Certaines conséquences sont devenues impossibles à rattraper. "+state.reason;
- }else if(score>=85){
-  title="VICTOIRE EXCEPTIONNELLE.";
-  text="Tu as réussi à construire une vie remarquable. Tu as su gérer tes relations, ton avenir et tes finances malgré les difficultés.";
- }else if(score>=70){
-  title="VICTOIRE.";
-  text="Tu as réussi ton expérience. Tu as commis des erreurs, mais tu as su préserver l'essentiel.";
- }else if(score>=50){
-  title="RÉUSSITE FRAGILE.";
-  text="Tu as terminé les 30 jours, mais ton équilibre reste fragile. Plusieurs décisions ont eu un coût important.";
- }else if(score>=30){
-  title="ÉCHEC.";
-  text="Tu as terminé ton parcours, mais plusieurs aspects de ta vie se sont dégradés. Il sera difficile de repartir.";
- }else{
-  title="GRAND ÉCHEC.";
-  text="Tes décisions ont profondément fragilisé ta situation. Ton parcours est loin de tes objectifs initiaux.";
- }
-
- $("endTitle").textContent=title;
- $("endText").textContent=text;
-
- $("endStats").innerHTML=state.stats.map((v,i)=>`
- <div class="stat">
-  <small>${statNames[i]}</small>
-  <strong class="${v<25?"red":v>65?"green":"purple"}">${v}</strong>
- </div>
- `).join("");
-
- $("endMoney").textContent=state.money+" €";
- $("endChoices").textContent=state.history.length;
- $("endEvents").textContent=state.events;
- $("endScore").textContent=score+"/100";
-
- $("history").innerHTML=state.history.map(h=>`
- <div class="result-row">
-  <span>Jour ${h.day} — ${h.title}</span>
-  <strong>${h.choice}</strong>
- </div>
- `).join("");
-
- $("progressBar").style.width="100%";
- show("ending");
-}
-
-/* =====================================
-   INITIALISATION
-===================================== */
-
-load();
-
-if(state.completed){
- $("resume").classList.add("hidden");
-}else if(state.day>0){
- $("resume").classList.remove("hidden");
-}
-
-if(state.eliminated){
- show("ending");
-}else if(state.day>0&&!state.completed){
- show("intro");
-}
-
+  const situations = [
+    {
+      category: "01 — Amitié",
+      title: "Un ami a besoin de toi.",
+      description:
+        "Ton meilleur ami traverse une période difficile. Il t'appelle pour te parler, mais tu avais prévu une soirée avec d'autres personnes. Tu sais qu'il compte sur toi.",
+      choices: [
+        {
+          text: "Tu annules ta soirée pour être présent pour lui.",
+          effects: { trust: 15, energy: -5, money: 0, future: 5 },
+          feedback: "Tu montres à ton ami qu'il peut compter sur toi. Une relation solide se construit aussi dans les moments difficiles.",
+          delayed: "Ton ami se souviendra de ta présence. Quelques situations plus tard, cette confiance pourrait te servir."
+        },
+        {
+          text: "Tu lui réponds rapidement et tu lui proposes de parler demain.",
+          effects: { trust: 5, energy: 5, money: 0, future: 0 },
+          feedback: "Tu ne l'abandonnes pas, mais tu repousses la discussion. Tout dépendra de la façon dont tu tiendras ta promesse.",
+          delayed: "Ton ami attend toujours cette discussion. Il commence à se demander si tu vas vraiment prendre le temps de l'écouter."
+        },
+        {
+          text: "Tu ignores son appel pour profiter de ta soirée.",
+          effects: { trust: -15, energy: 10, money: 0, future: -5 },
+          feedback: "Tu profites de ta soirée, mais ton ami peut se sentir abandonné.",
+          delayed: "Ton ami prend ses distances. Quand tu auras besoin de quelqu'un, il ne sera peut-être plus aussi disponible."
+        }
+      ]
+    },
+
+    {
+      category: "02 — Argent",
+      title: "Une tentation coûteuse.",
+      description:
+        "Tu viens de recevoir de l'argent. Tu repères un produit qui te plaît énormément, mais tu sais que tu as aussi des dépenses importantes à venir.",
+      choices: [
+        {
+          text: "Tu économises une grande partie de ton argent.",
+          effects: { trust: 0, energy: 0, money: 15, future: 15 },
+          feedback: "Tu fais preuve de patience. Mettre de l'argent de côté aujourd'hui peut t'éviter des problèmes demain.",
+          delayed: "Une dépense imprévue arrive. Heureusement, tu as gardé de l'argent de côté."
+        },
+        {
+          text: "Tu achètes le produit, mais tu gardes un peu d'argent.",
+          effects: { trust: 0, energy: 5, money: -5, future: 0 },
+          feedback: "Tu te fais plaisir sans tout dépenser. C'est un compromis, mais il faudra rester vigilant.",
+          delayed: "Une nouvelle dépense se présente. Ton budget devient un peu plus serré."
+        },
+        {
+          text: "Tu dépenses presque tout pour te faire plaisir.",
+          effects: { trust: 0, energy: 10, money: -20, future: -10 },
+          feedback: "Tu profites de ton argent immédiatement. Mais tu risques de le regretter si un imprévu arrive.",
+          delayed: "Un paiement inattendu arrive. Tu réalises que tu aurais dû garder une réserve."
+        }
+      ]
+    },
+
+    {
+      category: "03 — Études et avenir",
+      title: "Une opportunité importante.",
+      description:
+        "Tu as une échéance importante à préparer. Tes amis te proposent une sortie la veille. Tu sais que cette échéance pourrait compter pour ton avenir.",
+      choices: [
+        {
+          text: "Tu refuses la sortie et tu travailles sérieusement.",
+          effects: { trust: 0, energy: -10, money: 0, future: 20 },
+          feedback: "Tu fais passer ton objectif avant le plaisir immédiat. Ton investissement peut payer sur le long terme.",
+          delayed: "Tes efforts commencent à porter leurs fruits. Tu te sens plus prêt et plus confiant."
+        },
+        {
+          text: "Tu sors un peu, puis tu travailles en rentrant.",
+          effects: { trust: 5, energy: -5, money: -5, future: 5 },
+          feedback: "Tu essaies de trouver un équilibre entre tes amis et tes responsabilités.",
+          delayed: "Tu as moins de temps pour te préparer que prévu. Il faudra faire avec."
+        },
+        {
+          text: "Tu oublies complètement ton travail et tu profites de la soirée.",
+          effects: { trust: 5, energy: 5, money: -5, future: -20 },
+          feedback: "Tu passes un bon moment, mais tu as laissé de côté une responsabilité importante.",
+          delayed: "Les conséquences de ton manque de préparation se font sentir. Tu perds une occasion de progresser."
+        }
+      ]
+    },
+
+    {
+      category: "04 — Réseaux sociaux",
+      title: "Une publication peut tout changer.",
+      description:
+        "Tu vois une publication qui se moque d'une personne que tu connais. Tes amis commencent à la partager et attendent ta réaction.",
+      choices: [
+        {
+          text: "Tu refuses de participer et tu signales la publication.",
+          effects: { trust: 15, energy: 0, money: 0, future: 10 },
+          feedback: "Tu assumes tes valeurs, même si cela ne plaît pas à tout le monde.",
+          delayed: "La personne concernée apprend que tu as pris sa défense. Elle n'oubliera pas ton soutien."
+        },
+        {
+          text: "Tu ne partages rien et tu passes à autre chose.",
+          effects: { trust: 0, energy: 5, money: 0, future: 0 },
+          feedback: "Tu évites de participer, mais tu ne prends pas vraiment position.",
+          delayed: "La situation finit par se calmer, mais tu te demandes si tu aurais dû intervenir."
+        },
+        {
+          text: "Tu partages la publication pour faire comme les autres.",
+          effects: { trust: -15, energy: 0, money: 0, future: -10 },
+          feedback: "Tu suis le mouvement sans vraiment réfléchir aux conséquences.",
+          delayed: "La publication circule davantage. La personne découvre ton partage et perd confiance en toi."
+        }
+      ]
+    },
+
+    {
+      category: "05 — Famille",
+      title: "Une promesse à tenir.",
+      description:
+        "Tu avais promis d'aider un membre de ta famille aujourd'hui. Mais tu es fatigué et tu préférerais rester tranquillement chez toi.",
+      choices: [
+        {
+          text: "Tu tiens ta promesse et tu vas l'aider.",
+          effects: { trust: 15, energy: -10, money: 0, future: 5 },
+          feedback: "Tu respectes ton engagement. Les personnes qui t'entourent savent qu'elles peuvent compter sur toi.",
+          delayed: "Ta famille apprécie ton geste. Cette confiance renforce vos relations."
+        },
+        {
+          text: "Tu expliques la situation et tu proposes un autre moment.",
+          effects: { trust: 5, energy: 5, money: 0, future: 0 },
+          feedback: "Tu communiques honnêtement et tu proposes une solution. À toi maintenant de respecter ce nouvel engagement.",
+          delayed: "Ton proche accepte ton explication, mais attend que tu tiennes ta nouvelle promesse."
+        },
+        {
+          text: "Tu inventes une excuse pour ne pas y aller.",
+          effects: { trust: -15, energy: 10, money: 0, future: -5 },
+          feedback: "Tu évites l'effort sur le moment, mais tu prends le risque d'abîmer la confiance de tes proches.",
+          delayed: "Ton excuse est découverte. La confiance devient plus difficile à retrouver."
+        }
+      ]
+    },
+
+    {
+      category: "06 — Responsabilité",
+      title: "Une erreur que personne n'a remarquée.",
+      description:
+        "Tu fais une erreur dans un projet collectif. Pour le moment, personne ne l'a remarquée. Tu pourrais facilement laisser les autres gérer les conséquences.",
+      choices: [
+        {
+          text: "Tu reconnais ton erreur et tu proposes de la corriger.",
+          effects: { trust: 15, energy: -5, money: 0, future: 15 },
+          feedback: "Tu prends tes responsabilités. Reconnaître ses erreurs demande du courage et permet de progresser.",
+          delayed: "Les autres apprécient ton honnêteté. On te fait davantage confiance pour les prochains projets."
+        },
+        {
+          text: "Tu attends de voir si quelqu'un remarque le problème.",
+          effects: { trust: -5, energy: 0, money: 0, future: -5 },
+          feedback: "Tu repousses le problème. Mais plus tu attends, plus il risque de devenir compliqué à régler.",
+          delayed: "Le problème revient sur la table. Tu dois maintenant expliquer pourquoi tu n'as rien dit."
+        },
+        {
+          text: "Tu fais comme si tu n'étais pas responsable.",
+          effects: { trust: -20, energy: 5, money: 0, future: -15 },
+          feedback: "Tu évites les conséquences immédiates, mais tu fragilises la confiance des autres.",
+          delayed: "La vérité finit par apparaître. Les autres ne savent plus s'ils peuvent compter sur toi."
+        }
+      ]
+    },
+
+    {
+      category: "07 — Le dernier choix",
+      title: "Ton avenir est entre tes mains.",
+      description:
+        "Tu arrives à un moment important. Tu peux continuer à faire des choix faciles, ou décider de prendre tes responsabilités et de construire quelque chose de durable.",
+      choices: [
+        {
+          text: "Tu prends tes responsabilités et tu fais le choix de construire ton avenir.",
+          effects: { trust: 10, energy: -5, money: 5, future: 20 },
+          feedback: "Tu choisis de regarder vers l'avenir. Tes décisions précédentes t'ont conduit jusqu'ici. Il est temps d'en assumer le résultat.",
+          delayed: "Tu arrives au terme de ton parcours. Toutes tes décisions vont maintenant compter."
+        },
+        {
+          text: "Tu choisis de profiter du moment présent sans trop réfléchir.",
+          effects: { trust: 0, energy: 10, money: -5, future: -5 },
+          feedback: "Profiter de la vie est important, mais il faut aussi penser à ce que tes choix construisent sur le long terme.",
+          delayed: "Le bilan approche. Tu vas découvrir si tes choix t'ont permis de garder ton équilibre."
+        },
+        {
+          text: "Tu évites les responsabilités et tu laisses les choses se faire.",
+          effects: { trust: -10, energy: 5, money: -10, future: -20 },
+          feedback: "Ne pas choisir est aussi une décision. Et elle peut avoir des conséquences.",
+          delayed: "Tu arrives au terme de ton parcours avec plusieurs problèmes qui n'ont jamais été réglés."
+        }
+      ]
+    }
+  ];
+
+  const initialStats = {
+    trust: 70,
+    energy: 70,
+    money: 70,
+    future: 70
+  };
+
+  let state = {};
+
+  function resetState() {
+    state = {
+      chapter: 0,
+      stats: { ...initialStats },
+      score: 0,
+      finished: false,
+      lost: false,
+      selected: false,
+      history: [],
+      pendingEvents: []
+    };
+  }
+
+  function show(screenId) {
+    document.querySelectorAll('.screen').forEach(screen => {
+      screen.classList.remove('active');
+    });
+    document.getElementById(screenId).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function startGame() {
+    resetState();
+    show('game');
+    renderSituation();
+  }
+
+  function restartGame() {
+    startGame();
+  }
+
+  function clamp(value) {
+    return Math.max(0, Math.min(100, value));
+  }
+
+  function updateStats() {
+    const statNames = ['trust', 'energy', 'money', 'future'];
+
+    statNames.forEach(name => {
+      const value = state.stats[name];
+      document.getElementById(name + '-value').textContent = value;
+      document.getElementById(name + '-bar').style.width = value + '%';
+    });
+  }
+
+  function renderSituation() {
+    if (state.chapter >= situations.length) {
+      endGame();
+      return;
+    }
+
+    state.selected = false;
+
+    const situation = situations[state.chapter];
+    const number = state.chapter + 1;
+
+    document.getElementById('chapter-category').textContent =
+      'Situation ' + String(number).padStart(2, '0');
+
+    document.getElementById('chapter-number').textContent =
+      String(number).padStart(2, '0') + ' / 07';
+
+    document.getElementById('progress').style.width =
+      ((state.chapter / situations.length) * 100) + '%';
+
+    document.getElementById('scenario-category').textContent =
+      situation.category;
+
+    document.getElementById('scenario-title').textContent =
+      situation.title;
+
+    document.getElementById('scenario-description').textContent =
+      situation.description;
+
+    document.getElementById('feedback').classList.remove('show');
+    document.getElementById('continue-wrap').classList.remove('show');
+
+    const choicesContainer = document.getElementById('choices');
+    choicesContainer.innerHTML = '';
+
+    situation.choices.forEach((choice, index) => {
+      const button = document.createElement('button');
+      button.className = 'choice';
+
+      const letter = document.createElement('span');
+      letter.className = 'choice-letter';
+      letter.textContent = String.fromCharCode(65 + index);
+
+      const text = document.createElement('span');
+      text.className = 'choice-text';
+      text.textContent = choice.text;
+
+      button.appendChild(letter);
+      button.appendChild(text);
+
+      button.addEventListener('click', () => choose(index));
+
+      choicesContainer.appendChild(button);
+    });
+
+    updateStats();
+  }
+
+  function choose(index) {
+    if (state.selected || state.finished) return;
+
+    state.selected = true;
+
+    const situation = situations[state.chapter];
+    const choice = situation.choices[index];
+
+    Object.keys(choice.effects).forEach(stat => {
+      state.stats[stat] = clamp(
+        state.stats[stat] + choice.effects[stat]
+      );
+    });
+
+    state.history.push({
+      chapter: state.chapter,
+      choice: index
+    });
+
+    // Les conséquences différées apparaissent deux situations plus tard.
+    if (choice.delayed) {
+      state.pendingEvents.push({
+        due: state.chapter + 2,
+        message: choice.delayed
+      });
+    }
+
+    // Application des conséquences arrivées à échéance.
+    applyPendingEvents();
+
+    document.querySelectorAll('.choice').forEach(button => {
+      button.disabled = true;
+    });
+
+    document.getElementById('feedback-text').textContent =
+      choice.feedback;
+
+    document.getElementById('feedback').classList.add('show');
+
+    const continueButton = document.getElementById('continue-btn');
+    continueButton.textContent =
+      state.chapter === situations.length - 1
+        ? 'Découvrir mon résultat'
+        : 'Situation suivante';
+
+    document.getElementById('continue-wrap').classList.add('show');
+
+    updateStats();
+
+    if (checkDefeat()) {
+      setTimeout(() => endGame(true), 500);
+    }
+  }
+
+  function applyPendingEvents() {
+    const messageBox = document.getElementById('delayed-message');
+    const dueEvents = state.pendingEvents.filter(
+      event => event.due === state.chapter
+    );
+
+    state.pendingEvents = state.pendingEvents.filter(
+      event => event.due !== state.chapter
+    );
+
+    if (dueEvents.length > 0) {
+      messageBox.innerHTML = '';
+      dueEvents.forEach(event => {
+        const paragraph = document.createElement('p');
+        paragraph.textContent = event.message;
+        paragraph.style.marginBottom = '8px';
+        messageBox.appendChild(paragraph);
+      });
+      messageBox.classList.add('show');
+    } else {
+      messageBox.classList.remove('show');
+    }
+  }
+
+  function checkDefeat() {
+    const stats = state.stats;
+
+    // Une jauge qui tombe à zéro signifie une défaite immédiate.
+    if (
+      stats.trust <= 0 ||
+      stats.energy <= 0 ||
+      stats.money <= 0 ||
+      stats.future <= 0
+    ) {
+      state.lost = true;
+      return true;
+    }
+
+    return false;
+  }
+
+  function calculateScore() {
+    const stats = state.stats;
+
+    const total =
+      stats.trust * 0.25 +
+      stats.energy * 0.20 +
+      stats.money * 0.20 +
+      stats.future * 0.35;
+
+    return Math.round(clamp(total));
+  }
+
+  function nextSituation() {
+    if (state.lost) {
+      endGame(true);
+      return;
+    }
+
+    state.chapter++;
+
+    if (state.chapter >= situations.length) {
+      endGame();
+      return;
+    }
+
+    renderSituation();
+  }
+
+  function endGame(forceLose = false) {
+    state.finished = true;
+
+    const score = calculateScore();
+    const stats = state.stats;
+
+    const won =
+      !forceLose &&
+      !state.lost &&
+      state.chapter === situations.length &&
+      score >= 55 &&
+      stats.trust >= 10 &&
+      stats.energy >= 10 &&
+      stats.money >= 10 &&
+      stats.future >= 10;
+
+    if (won) {
+      document.getElementById('win-score').textContent =
+        score + ' / 100';
+
+      show('won');
+    } else {
+      document.getElementById('lost-score').textContent =
+        score + ' / 100';
+
+      let message =
+        "Tes décisions ont fini par avoir des conséquences trop importantes. Tu n'as pas réussi à maintenir ton équilibre.";
+
+      if (forceLose) {
+        message =
+          "L'une de tes jauges est tombée à zéro. Une conséquence a été trop importante pour être rattrapée. Tu as perdu cette partie.";
+      } else if (score < 55) {
+        message =
+          "Ton score final est trop faible. Plusieurs de tes décisions ont fragilisé ton équilibre et ton avenir.";
+      } else {
+        message =
+          "Tu as terminé les 7 situations, mais tu n'as pas réussi à préserver toutes les dimensions importantes de ta vie.";
+      }
+
+      document.getElementById('lost-description').textContent = message;
+      show('lost');
+    }
+  }
 </script>
+
 </body>
 </html>
 
