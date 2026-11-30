@@ -4,1345 +4,1020 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080610">
-<title>DESTINY — Le dernier choix</title>
-
+<meta name="theme-color" content="#090711">
+<title>DESTINY — Le prix de tes choix</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Cinzel:wght@600;800&display=swap');
 
-:root {
- --bg:#080610;
- --panel:#141020;
- --panel2:#1c152a;
+:root{
+ --bg:#090711;
+ --panel:#171222;
+ --panel2:#21182d;
  --purple:#a855f7;
- --light:#d8a5ff;
- --white:#f7f1ff;
- --muted:#a69bb5;
+ --light:#d9b0ff;
+ --white:#f8f2ff;
+ --muted:#a99bb8;
  --red:#ff5478;
  --green:#5de5a0;
+ --gold:#f3c969;
 }
-
 *{box-sizing:border-box}
-
 body{
- margin:0;
- min-height:100vh;
- background:var(--bg);
- color:var(--white);
- font-family:Inter,sans-serif;
+ margin:0;background:var(--bg);color:var(--white);
+ font-family:Inter,Arial,sans-serif;
  background-image:
- radial-gradient(ellipse at 80% 0%,#57217b44,transparent 40%),
- radial-gradient(ellipse at 0% 100%,#36145b33,transparent 45%);
+ radial-gradient(ellipse at 80% 0%,#57217b35,transparent 40%),
+ radial-gradient(ellipse at 0% 100%,#36145b25,transparent 45%);
+ min-height:100vh;
 }
-
 header{
- height:72px;
- padding:0 6%;
- display:flex;
- align-items:center;
- justify-content:space-between;
- border-bottom:1px solid #ffffff18;
- background:#090710ed;
- position:sticky;
- top:0;
- z-index:10;
+ height:70px;padding:0 6%;display:flex;align-items:center;
+ justify-content:space-between;border-bottom:1px solid #ffffff15;
+ background:#090710ed;position:sticky;top:0;z-index:10;
  backdrop-filter:blur(15px);
 }
-
-.logo{
- font-family:Cinzel,serif;
- font-size:23px;
- letter-spacing:5px;
-}
-
+.logo{font-family:Cinzel,serif;font-size:23px;letter-spacing:5px}
 .logo span{color:var(--purple)}
-
-.header-info{
- color:var(--muted);
- font-size:10px;
- letter-spacing:2px;
-}
-
-main{
- max-width:1000px;
- margin:auto;
- padding:30px 20px 80px;
-}
-
+.header-info{font-size:10px;letter-spacing:2px;color:var(--muted)}
+main{max-width:950px;margin:auto;padding:25px 18px 70px}
 .hidden{display:none!important}
-
-.eyebrow{
- color:var(--light);
- font-size:10px;
- font-weight:800;
- letter-spacing:4px;
-}
-
+.eyebrow{font-size:10px;font-weight:800;letter-spacing:3px;color:var(--light)}
 h1,h2,h3{font-family:Cinzel,serif}
-
-h1{
- font-size:clamp(40px,8vw,76px);
- line-height:1.08;
- margin:20px 0;
-}
-
+h1{font-size:clamp(38px,7vw,72px);line-height:1.1;margin:20px 0}
 h1 span{color:var(--purple)}
-
-h2{font-size:27px}
-
-p{
- color:#c9bfd5;
- line-height:1.8;
-}
-
+h2{font-size:25px;margin:12px 0}
+p{color:#c9bfd5;line-height:1.8}
 button{
- border:1px solid var(--purple);
- background:var(--purple);
- color:white;
- padding:15px 20px;
- border-radius:5px;
- font-weight:800;
- letter-spacing:1px;
- font-size:12px;
- cursor:pointer;
- transition:.2s;
+ cursor:pointer;border:1px solid var(--purple);
+ background:var(--purple);color:white;padding:14px 18px;
+ border-radius:7px;font-size:12px;font-weight:800;
+ letter-spacing:1px;transition:.2s;
 }
-
-button:hover{
- transform:translateY(-2px);
- box-shadow:0 0 25px #a855f755;
-}
-
-button:disabled{
- opacity:.35;
- cursor:not-allowed;
- transform:none;
- box-shadow:none;
-}
-
-.secondary{
- background:transparent;
- color:var(--light);
-}
-
-.hero{
- text-align:center;
- padding:65px 10px 40px;
-}
-
+button:hover{transform:translateY(-2px);box-shadow:0 0 20px #a855f755}
+button:disabled{opacity:.35;cursor:not-allowed;transform:none;box-shadow:none}
+.secondary{background:transparent;color:var(--light)}
+.hero{text-align:center;padding:45px 8px 35px}
 .cube{
- width:125px;
- height:125px;
- margin:35px auto;
- border:1px solid var(--purple);
- transform:rotate(45deg);
- display:grid;
- place-items:center;
- box-shadow:0 0 50px #a855f755;
- animation:glow 3s infinite;
+ width:105px;height:105px;margin:30px auto;border:1px solid var(--purple);
+ transform:rotate(45deg);display:grid;place-items:center;
+ box-shadow:0 0 45px #a855f755;
 }
-
-.cube span{
- transform:rotate(-45deg);
- font-family:Cinzel,serif;
- font-size:42px;
- color:var(--light);
-}
-
-@keyframes glow{
- 50%{box-shadow:0 0 75px #a855f799}
-}
-
-.badge{
- display:inline-block;
- border:1px solid var(--purple);
- padding:7px 12px;
- color:var(--light);
- font-size:10px;
- letter-spacing:2px;
-}
-
+.cube span{transform:rotate(-45deg);font-family:Cinzel,serif;font-size:38px;color:var(--light)}
+.badge{display:inline-block;border:1px solid var(--purple);padding:7px 12px;color:var(--light);font-size:10px;letter-spacing:2px}
 .panel{
  background:linear-gradient(145deg,#191427,#0e0b17);
- border:1px solid #382849;
- border-radius:10px;
- padding:25px;
- margin:18px 0;
- box-shadow:0 15px 50px #0005;
+ border:1px solid #382849;border-radius:10px;padding:23px;
+ margin:16px 0;box-shadow:0 15px 40px #0004;
 }
-
-.topline{
- display:flex;
- justify-content:space-between;
- color:var(--muted);
- font-size:11px;
+.topline{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+.progress{height:5px;background:#292133;border-radius:8px;overflow:hidden;margin:12px 0 20px}
+.progress div{height:100%;background:var(--purple);transition:.4s}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:18px 0}
+.stat{background:#171222;border:1px solid #342442;padding:12px 9px;border-radius:7px}
+.stat small{display:block;color:var(--muted);font-size:9px;letter-spacing:1px}
+.stat strong{display:block;font-size:20px;margin-top:8px}
+.bar{height:5px;background:#30243c;border-radius:8px;margin-top:8px;overflow:hidden}
+.bar div{height:100%;background:var(--purple);transition:.3s}
+.green{color:var(--green)}.red{color:var(--red)}.purple{color:var(--light)}.gold{color:var(--gold)}
+.money{
+ background:#171222;border:1px solid #49335c;padding:13px;
+ border-radius:7px;display:flex;justify-content:space-between;align-items:center;
 }
-
-.progress{
- height:5px;
- background:#292133;
- border-radius:8px;
- overflow:hidden;
- margin:12px 0;
-}
-
-.progress div{
- height:100%;
- background:var(--purple);
- width:0;
- transition:.4s;
-}
-
-.stats{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:12px;
- margin:20px 0;
-}
-
-.stat{
- background:#171222;
- border:1px solid #342442;
- padding:15px;
- border-radius:7px;
-}
-
-.stat small{
- color:var(--muted);
- font-size:10px;
- letter-spacing:1px;
-}
-
-.stat strong{
- display:block;
- font-size:25px;
- margin-top:8px;
-}
-
-.purple{color:var(--light)}
-.red{color:var(--red)}
-.green{color:var(--green)}
-
-.map{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:12px;
- margin-top:20px;
-}
-
-.place{
- width:100%;
- min-height:120px;
- text-align:left;
- background:#171222;
- border:1px solid #42304f;
- padding:17px;
- border-radius:8px;
- color:white;
- cursor:pointer;
-}
-
-.place:hover:not(:disabled){
- border-color:var(--purple);
-}
-
-.place small{
- display:block;
- color:var(--muted);
- margin-top:8px;
- line-height:1.5;
-}
-
-.place .number{
- color:var(--light);
- font-size:10px;
- letter-spacing:2px;
-}
-
-.place.done{
- border-color:var(--green);
- background:#10251d;
-}
-
-.place.locked{
- opacity:.35;
-}
-
 .story{
- background:#0b0911;
- border-left:3px solid var(--purple);
- padding:18px;
- white-space:pre-line;
- line-height:1.85;
- color:#cfc4dc;
- margin:20px 0;
- font-size:14px;
+ background:#0b0911;border-left:3px solid var(--purple);
+ padding:17px;white-space:pre-line;line-height:1.85;color:#d4c9df;
+ margin:18px 0;font-size:14px;
 }
-
-.question{
- font-size:18px;
- line-height:1.6;
- font-weight:700;
- margin:22px 0;
-}
-
-input{
- width:100%;
- padding:16px;
- background:#090711;
- border:1px solid #514064;
- border-radius:5px;
- color:white;
- font-size:16px;
- margin:12px 0;
- outline:none;
-}
-
-input:focus{border-color:var(--purple)}
-
-.actions{
- display:flex;
- gap:10px;
- flex-wrap:wrap;
- margin-top:12px;
-}
-
 .choice{
- display:block;
- width:100%;
- text-align:left;
- background:#171222;
- border:1px solid #40304e;
- padding:18px;
- margin:12px 0;
- border-radius:7px;
- color:white;
- letter-spacing:0;
+ display:block;width:100%;text-align:left;background:#171222;
+ border:1px solid #40304e;padding:17px;margin:10px 0;
+ border-radius:7px;color:white;letter-spacing:0;
 }
-
-.choice strong{
- display:block;
- margin-bottom:7px;
-}
-
-.choice small{
- color:var(--muted);
- line-height:1.7;
-}
-
 .choice:hover{border-color:var(--purple)}
-
+.choice strong{display:block;margin-bottom:7px}
+.choice small{color:var(--muted);line-height:1.7}
+.question{font-size:18px;font-weight:800;line-height:1.6;margin:20px 0}
 .feedback{
- min-height:25px;
- font-weight:700;
- margin-top:15px;
- font-size:13px;
- line-height:1.7;
+ background:#21182d;border:1px solid #49345d;padding:17px;
+ border-radius:8px;margin:15px 0;line-height:1.8;font-size:13px;
 }
-
-.hint{
- background:#281936;
- border-left:3px solid var(--purple);
- padding:15px;
- color:var(--light);
- font-size:13px;
- line-height:1.7;
- margin:15px 0;
+.feedback.success{border-color:var(--green)}
+.feedback.danger{border-color:var(--red)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.actions button{flex:1}
+.tag{font-size:10px;letter-spacing:2px;color:var(--light);font-weight:800}
+.result-row{
+ display:flex;justify-content:space-between;padding:12px 0;
+ border-bottom:1px solid #ffffff13;font-size:13px;
 }
-
-.center{text-align:center}
-
-footer{
- text-align:center;
- color:#71677e;
- font-size:10px;
- letter-spacing:3px;
- padding:25px;
-}
-
+footer{text-align:center;color:#71677e;font-size:10px;letter-spacing:3px;padding:25px}
 @media(max-width:600px){
- header{padding:0 15px}
- .logo{font-size:19px}
- .header-info{font-size:8px}
- main{padding:20px 13px 60px}
- .panel{padding:19px}
- .stats{gap:6px}
- .stat{padding:10px}
- .stat strong{font-size:20px}
- .map{grid-template-columns:1fr}
+ header{padding:0 15px}.logo{font-size:18px}.header-info{font-size:8px}
+ main{padding:18px 12px 50px}.panel{padding:17px}
+ .stats{grid-template-columns:repeat(3,1fr)}
+ .stat strong{font-size:17px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
  <div class="logo">DESTINY<span>™</span></div>
- <div class="header-info">PARIS / DOSSIER 001</div>
+ <div class="header-info">LE PRIX DE TES CHOIX</div>
 </header>
 
 <main>
 
-<!-- PAGE D'ACCUEIL -->
-
+<!-- ACCUEIL -->
 <section id="intro" class="hero">
-
- <div class="eyebrow">TRANSMISSION PRIVÉE — PARIS</div>
-
+ <div class="eyebrow">UNE EXPÉRIENCE SUR LA VIE</div>
  <div class="cube"><span>D</span></div>
-
- <div class="badge">DOSSIER CONFIDENTIEL 001</div>
-
- <h1>LE DERNIER<br><span>CHOIX.</span></h1>
-
+ <div class="badge">EXPÉRIENCE CONFIDENTIELLE — 001</div>
+ <h1>LE PRIX<br><span>DE TES CHOIX.</span></h1>
  <p>
- Une montre DESTINY a disparu quelques heures avant
- le grand événement organisé à Paris.
+ Tu as 18 ans. Tu commences une nouvelle étape de ta vie.
+ Tu disposes de 600 euros, de projets et de personnes sur qui compter.
+ Mais pendant les 30 prochains jours, chaque décision pourra changer ton avenir.
  </p>
-
- <p>
- Quelqu'un connaît son emplacement.
- Quelqu'un sait pourquoi elle a disparu.
- Et quelqu'un t'observe depuis le début.
- </p>
-
- <p><b>Tu as été choisi pour la retrouver.</b></p>
-
- <p style="font-size:11px;letter-spacing:2px">
- 5 LIEUX • 5 ÉNIGMES • DES CONSÉQUENCES
- </p>
-
- <button onclick="newGame()">OUVRIR LE DOSSIER →</button>
-
+ <p><strong>Tu ne connais pas les conséquences. Tu devras les assumer.</strong></p>
+ <p style="font-size:11px;letter-spacing:2px">30 JOURS • 30 SITUATIONS • UNE SEULE VIE</p>
+ <button onclick="newGame()">COMMENCER L'EXPÉRIENCE →</button>
  <br><br>
-
- <button class="secondary hidden" id="resume" onclick="resumeGame()">
- REPRENDRE MON ENQUÊTE
- </button>
-
+ <button class="secondary hidden" id="resume" onclick="resumeGame()">REPRENDRE MA PARTIE</button>
+ <p style="font-size:10px;color:var(--muted)">DESTINY — CONTROL YOUR DESTINY</p>
 </section>
 
-
 <!-- JEU -->
-
 <section id="game" class="hidden">
 
  <div class="topline">
-  <span>DOSSIER PARIS</span>
-  <span id="chapter">CHAPITRE 01</span>
+  <span>DOSSIER PERSONNEL</span>
+  <span id="dayLabel">JOUR 01 / 30</span>
  </div>
+ <div class="progress"><div id="progressBar"></div></div>
 
- <div class="progress">
-  <div id="bar"></div>
+ <div class="stats" id="stats"></div>
+
+ <div class="money">
+  <span class="tag">ARGENT DISPONIBLE</span>
+  <strong class="green" id="money">600 €</strong>
  </div>
-
- <div class="stats">
-
-  <div class="stat">
-   <small>TEMPS RESTANT</small>
-   <strong id="time" class="purple">100</strong>
-  </div>
-
-  <div class="stat">
-   <small>CONFIANCE</small>
-   <strong id="trust" class="green">50</strong>
-  </div>
-
-  <div class="stat">
-   <small>INDICES</small>
-   <strong id="clues" class="purple">0</strong>
-  </div>
-
- </div>
-
-
- <!-- CARTE -->
-
- <div id="mapPanel" class="panel">
-
-  <div class="eyebrow">CARTE DE L'ENQUÊTE</div>
-
-  <h2>Paris est ton terrain.</h2>
-
-  <p>
-   Chaque lieu contient une partie du mystère.
-   Résous les énigmes pour débloquer les prochaines destinations.
-  </p>
-
-  <div class="map" id="map"></div>
-
- </div>
-
-
- <!-- DOSSIER -->
-
- <div id="mission" class="panel hidden">
-
-  <div class="eyebrow" id="missionLabel"></div>
-
-  <h2 id="missionTitle"></h2>
-
-  <div class="story" id="story"></div>
-
-  <div class="question" id="question"></div>
-
-  <div id="decisionArea"></div>
-
-  <div id="inputArea">
-
-   <input
-    id="answer"
-    type="text"
-    placeholder="Entre ta réponse..."
-    autocomplete="off"
-   >
-
-   <div class="actions">
-
-    <button id="validateBtn" onclick="validate()">
-     VALIDER
-    </button>
-
-    <button class="secondary" onclick="hint()">
-     DEMANDER UN INDICE
-    </button>
-
-   </div>
-
-  </div>
-
-  <div id="hintBox" class="hint hidden"></div>
-
-  <div id="feedback" class="feedback"></div>
-
-  <div id="continue" class="hidden">
-   <button onclick="finishMission()">CONTINUER →</button>
-  </div>
-
-  <button class="secondary" onclick="backToMap()" style="margin-top:15px">
-   ← RETOUR À LA CARTE
-  </button>
-
- </div>
-
-</section>
-
-
-<!-- FIN -->
-
-<section id="ending" class="hero hidden">
-
- <div class="eyebrow">FIN DE L'INVESTIGATION</div>
-
- <div class="cube"><span>D</span></div>
-
- <h1>DESTINY<br><span>RÉVÉLÉ.</span></h1>
 
  <div class="panel">
-
-  <h2 id="endSubtitle"></h2>
-
-  <p id="endStory"></p>
-
-  <div class="stats">
-
-   <div class="stat">
-    <small>TEMPS</small>
-    <strong id="endTime">0</strong>
-   </div>
-
-   <div class="stat">
-    <small>CONFIANCE</small>
-    <strong id="endTrust">0</strong>
-   </div>
-
-   <div class="stat">
-    <small>INDICES</small>
-    <strong id="endClues">0</strong>
-   </div>
-
+  <div class="tag" id="category">ÉVÉNEMENT</div>
+  <h2 id="eventTitle"></h2>
+  <div class="topline">
+   <span id="eventDate"></span>
+   <span id="eventNumber"></span>
   </div>
-
+  <div class="story" id="story"></div>
+  <div class="question" id="question"></div>
+  <div id="choices"></div>
  </div>
 
- <button onclick="resetGame()">RECOMMENCER</button>
+ <div id="feedback" class="feedback hidden"></div>
 
+ <div class="actions">
+  <button id="nextBtn" class="hidden" onclick="nextDay()">JOUR SUIVANT →</button>
+ </div>
+
+ <div class="topline">
+  <span id="gameStatus">TES DÉCISIONS SONT DÉFINITIVES.</span>
+  <span id="pendingCount"></span>
+ </div>
+</section>
+
+<!-- FIN -->
+<section id="ending" class="hero hidden">
+ <div class="eyebrow">EXPÉRIENCE TERMINÉE</div>
+ <div class="cube"><span>D</span></div>
+ <h1>TON<br><span>VERDICT.</span></h1>
+ <div class="panel">
+  <h2 id="endTitle"></h2>
+  <p id="endText"></p>
+  <div class="stats" id="endStats"></div>
+  <div class="result-row"><span>Argent restant</span><strong id="endMoney"></strong></div>
+  <div class="result-row"><span>Décisions prises</span><strong id="endChoices"></strong></div>
+  <div class="result-row"><span>Événements subis</span><strong id="endEvents"></strong></div>
+  <div class="result-row"><span>Score final</span><strong id="endScore"></strong></div>
+ </div>
+ <div class="panel" style="text-align:left">
+  <div class="tag">LES CHOIX QUI ONT MARQUÉ TON HISTOIRE</div>
+  <div id="history"></div>
+ </div>
+ <button onclick="resetGame()">RECOMMENCER UNE PARTIE</button>
 </section>
 
 </main>
 
-<footer>
- DESTINY™ — CONTROL YOUR DESTINY — PARIS
-</footer>
-
+<footer>DESTINY™ — CONTROL YOUR DESTINY</footer>
 
 <script>
+/* =====================================
+   CONFIGURATION DU JEU
+===================================== */
 
-/* =========================
-   DONNÉES DU JEU
-========================= */
-
-const locations = [
- {name:"LE MÉTRO",sub:"La première transmission"},
- {name:"LE LOUVRE",sub:"Le témoin silencieux"},
- {name:"LES CHAMPS-ÉLYSÉES",sub:"La piste du temps"},
- {name:"LA TOUR EIFFEL",sub:"Le message caché"},
- {name:"LE BLOC",sub:"La dernière vérité"}
+const statNames=[
+ "RELATIONS",
+ "AVENIR",
+ "FINANCES",
+ "CONFIANCE",
+ "BIEN-ÊTRE"
 ];
 
-const missions = [
+const initialState=()=>({
+ day:0,
+ stats:[70,50,60,70,75],
+ money:600,
+ flags:{},
+ pending:[],
+ history:[],
+ completed:false,
+ eliminated:false,
+ reason:"",
+ events:0
+});
+
+let state=initialState();
+let answered=false;
+
+const scenarios=[
 
 {
- title:"LE SIGNAL FANTÔME",
+cat:"AMITIÉ",
+title:"LE COUP DE FIL",
+date:"LUNDI — 20H15",
+story:`Ton meilleur ami traverse une période difficile.
+Il vient de perdre son travail et t'appelle pour parler.
 
- story:`20H14 — MÉTRO PARISIEN
+Tu avais prévu une soirée avec tes autres amis depuis plusieurs semaines.
 
-Ton téléphone vibre. Un message apparaît :
-
-« La montre n'a pas été volée au hasard. Elle a été cachée pour une raison.
-
-Si tu veux la retrouver, commence là où les chemins se croisent. »
-
-Une photographie montre un plan du métro.
-Trois stations sont entourées : République, Bastille et Châtelet.
-
-Au dos de la photo, une phrase :
-
-« Je suis un point de rencontre, un endroit où les lignes se rejoignent. »`,
-
- question:"Quelle station correspond à cet indice ?",
-
- answer:["CHATELET"],
-
- hints:[
-  "La station est connue pour ses nombreuses correspondances.",
-  "C'est une grande station centrale du métro parisien."
- ],
-
- reward:"Tu trouves un ticket portant le numéro 2417. Il mentionne un rendez-vous au Louvre.",
-
- success:"Bonne réponse. Tu as retrouvé le premier message."
+Il insiste : il a vraiment besoin de toi.`,
+question:"Que fais-tu ?",
+options:[
+{
+title:"ANNULER TA SOIRÉE",
+desc:"Tu prends le temps de l'écouter.",
+effect:"Tu renforces votre relation, mais tu sacrifies ta soirée.",
+stats:[18,0,0,12,-3],
+flags:{helpedFriend:true}
+},
+{
+title:"IGNORER SON APPEL",
+desc:"Tu profites de ta soirée.",
+effect:"Tu passes une bonne soirée, mais ton ami se sent abandonné.",
+stats:[-16,0,0,-12,5],
+flags:{ignoredFriend:true}
+},
+{
+title:"LUI PROMETTRE DE RAPPELER DEMAIN",
+desc:"Tu repousses la conversation.",
+effect:"Tu gagnes du temps, mais ton ami doute de ta disponibilité.",
+stats:[-6,0,0,-5,2],
+flags:{delayedFriend:true}
+}
+]
 },
 
 {
- title:"LE TÉMOIN SILENCIEUX",
+cat:"ARGENT",
+title:"300 EUROS",
+date:"MARDI — 14H30",
+story:`Tu viens de recevoir 300 euros.
 
- story:`20H32 — LE LOUVRE
+Tu voulais les économiser pour financer ton permis et tes projets.
 
-Un homme t'attend près de la pyramide.
-Il prétend avoir vu la personne qui transportait la montre.
-
-Il accepte de te donner son témoignage, mais il veut savoir si tu es digne de confiance.
-
-Il te montre deux messages :
-
-« Je peux te donner l'emplacement immédiatement. Mais il faudra me croire. »
-
-« Ou tu peux vérifier mes informations, mais tu risques de perdre du temps. »`,
-
- question:"Que décides-tu ?",
-
- decision:[
-  {
-   title:"FAIRE CONFIANCE",
-   desc:"Tu acceptes son information sans vérifier. Tu gagnes du temps, mais tu prends un risque.",
-   effect:"Tu gagnes 10 points de temps, mais tu perds 10 points de confiance.",
-   time:10,
-   trust:-10,
-   clue:"L'homme te donne un mot : MINUIT."
-  },
-  {
-   title:"VÉRIFIER LE TÉMOIGNAGE",
-   desc:"Tu vérifies ses informations. Tu perds du temps, mais tu gagnes sa confiance.",
-   effect:"Tu perds 10 points de temps, mais tu gagnes 15 points de confiance.",
-   time:-10,
-   trust:15,
-   clue:"Tu découvres que le témoin a déjà menti une fois."
-  }
- ],
-
- reward:"Tu obtiens un reçu indiquant un rendez-vous à minuit.",
-
- success:"Ta décision a été enregistrée."
+Mais une paire de chaussures à 220 euros te fait vraiment envie.
+Elle est disponible uniquement aujourd'hui.`,
+question:"Quelle est ta décision ?",
+options:[
+{
+title:"ACHETER LES CHAUSSURES",
+desc:"Tu te fais plaisir immédiatement.",
+effect:"Tu dépenses une grande partie de ton budget.",
+stats:[0,-5,-25,0,8],
+money:-220,
+flags:{boughtShoes:true}
+},
+{
+title:"ÉCONOMISER LES 300 EUROS",
+desc:"Tu privilégies ton projet.",
+effect:"Tu renforces ta sécurité financière.",
+stats:[0,12,18,0,-2],
+money:0,
+flags:{savedMoney:true}
+},
+{
+title:"DÉPENSER 100 EUROS",
+desc:"Tu trouves un compromis.",
+effect:"Tu profites sans sacrifier toute ton épargne.",
+stats:[0,5,5,0,5],
+money:-100
+}
+]
 },
 
 {
- title:"LA PISTE DU TEMPS",
+cat:"ÉTUDES",
+title:"LE DERNIER SOIR",
+date:"MERCREDI — 21H00",
+story:`Tu as un examen important demain.
 
- story:`21H03 — CHAMPS-ÉLYSÉES
+Tu n'as pas suffisamment révisé.
 
-Tu trouves un message sur un téléphone abandonné :
-
-« Je suis toujours en mouvement, mais personne ne peut me rattraper. Je transforme chaque seconde en souvenir. »
-
-Trois photographies accompagnent le message :
-
-Une horloge à 23H45.
-Une horloge à 00H00.
-Une horloge à 00H15.
-
-Le témoin a indiqué que le rendez-vous se déroulait à minuit.
-
-Mais une autre note précise :
-
-« Le bon moment est celui qui vient quinze minutes après le début d'un nouveau jour. »`,
-
- question:"Quelle heure faut-il retenir ?",
-
- answer:["00H15","0015","0H15"],
-
- hints:[
-  "Il faut dépasser minuit.",
-  "Le rendez-vous a lieu quinze minutes après le changement de jour."
- ],
-
- reward:"Tu récupères un fragment de code : 15.",
-
- success:"Tu as retrouvé le bon horaire."
+Tes amis t'invitent à une soirée qui promet d'être mémorable.
+Tu sais que cette soirée ne se reproduira peut-être pas.`,
+question:"Tu choisis quoi ?",
+options:[
+{
+title:"RESTER RÉVISER",
+desc:"Tu fais passer ton avenir en priorité.",
+effect:"Tu améliores tes chances de réussite, mais tu accumules de la fatigue.",
+stats:[0,18,0,5,-12],
+flags:{studied:true}
+},
+{
+title:"PARTIR À LA SOIRÉE",
+desc:"Tu privilégies le moment présent.",
+effect:"Tu profites de la soirée, mais tu risques de rater ton examen.",
+stats:[8,-20,-3,0,12],
+flags:{skippedExam:true}
+},
+{
+title:"RÉVISER DEUX HEURES PUIS SORTIR",
+desc:"Tu essaies de gérer les deux.",
+effect:"Tu limites les dégâts sans être parfaitement préparé.",
+stats:[5,5,0,0,3],
+flags:{partialStudy:true}
+}
+]
 },
 
 {
- title:"LE MESSAGE CACHÉ",
+cat:"CONFIANCE",
+title:"LE SECRET",
+date:"JEUDI — 18H20",
+story:`Un ami te confie quelque chose de très personnel.
 
- story:`23H15 — TOUR EIFFEL
+Le lendemain, quelqu'un te pose exactement la question qui permettrait de révéler son secret.
 
-Tu reçois une dernière transmission.
-
-« La montre est proche. Mais tu dois comprendre pourquoi elle a été cachée. »
-
-Sur un mur, une inscription :
-
-D E S T I N Y
-
-Sous chaque lettre, un chiffre :
-
-4 - 5 - 19 - 20 - 9 - 14 - 25
-
-Un message précise :
-
-« A vaut 1, B vaut 2, C vaut 3... »
-
-Une seconde inscription apparaît :
-
-« Le temps est la clé. Le nombre est la porte. »`,
-
- question:"Quel nombre obtiens-tu en additionnant les valeurs des lettres de DESTINY ?",
-
- answer:["96"],
-
- hints:[
-  "Additionne les sept nombres.",
-  "4 + 5 + 19 + 20 + 9 + 14 + 25."
- ],
-
- reward:"Le nombre 96 ouvre le dernier dossier.",
-
- success:"Le code est exact. Le dernier dossier est accessible."
+Tu pourrais gagner la confiance d'une autre personne en parlant.`,
+question:"Que fais-tu ?",
+options:[
+{
+title:"GARDER LE SECRET",
+desc:"Tu respectes sa confiance.",
+effect:"Tu protèges une relation importante.",
+stats:[10,0,0,18,0],
+flags:{keptSecret:true}
+},
+{
+title:"RACONTER LA VÉRITÉ",
+desc:"Tu obtiens l'approbation des autres.",
+effect:"La confidence circule et ton ami découvre ton geste.",
+stats:[-20,0,0,-25,2],
+flags:{revealedSecret:true}
+},
+{
+title:"CHANGER DE SUJET",
+desc:"Tu évites de trahir ton ami.",
+effect:"Tu conserves ta discrétion sans créer de conflit.",
+stats:[5,0,0,10,0]
+}
+]
 },
 
 {
- title:"LA DERNIÈRE VÉRITÉ",
+cat:"RÉSEAUX SOCIAUX",
+title:"LA VIDÉO",
+date:"VENDREDI — 22H40",
+story:`Une vidéo humiliante d'un camarade circule dans un groupe.
 
- story:`00H01 — LE BLOC, PARIS
+Elle est déjà partagée des centaines de fois.
 
-Tu arrives devant le cube DESTINY.
+Tes amis se moquent de lui.
+Quelqu'un te demande de repartager la vidéo.`,
+question:"Comment réagis-tu ?",
+options:[
+{
+title:"DÉFENDRE LA PERSONNE",
+desc:"Tu prends position publiquement.",
+effect:"Tu protèges la victime, mais tu t'exposes aux critiques.",
+stats:[8,0,0,12,0],
+flags:{defendedVictim:true}
+},
+{
+title:"REPARTAGER LA VIDÉO",
+desc:"Tu suis le mouvement.",
+effect:"La situation s'aggrave et ta réputation se dégrade.",
+stats:[-12,0,0,-18,-3],
+flags:{sharedVideo:true}
+},
+{
+title:"NE RIEN FAIRE",
+desc:"Tu restes en retrait.",
+effect:"Tu évites le conflit, mais tu ne changes rien à la situation.",
+stats:[0,0,0,-2,0]
+}
+]
+},
 
-Un dernier message s'affiche :
+{
+cat:"FAMILLE",
+title:"LE RENDEZ-VOUS",
+date:"SAMEDI — 12H00",
+story:`Ta famille organise un repas important.
+Tu avais promis de venir.
 
-« Tu as suivi les pistes. Tu as fait des choix. Tu as perdu du temps. Tu as gagné la confiance de certains et perdu celle des autres.
+Au même moment, une opportunité professionnelle intéressante se présente.
 
-Mais tu n'as toujours pas compris pourquoi la montre a disparu.
+Il faut donner une réponse rapidement.`,
+question:"Quelle priorité choisis-tu ?",
+options:[
+{
+title:"RESPECTER TA PROMESSE",
+desc:"Tu tiens ton engagement.",
+effect:"Tu renforces les liens avec tes proches.",
+stats:[14,0,0,8,2],
+flags:{familyFirst:true}
+},
+{
+title:"ACCEPTER L'OPPORTUNITÉ",
+desc:"Tu investis dans ton avenir.",
+effect:"Tu gagnes une chance professionnelle, mais tu déçois tes proches.",
+stats:[-12,18,5,0,-4],
+flags:{careerOpportunity:true}
+},
+{
+title:"NÉGOCIER UN AUTRE HORAIRE",
+desc:"Tu cherches une solution.",
+effect:"Tu peux préserver les deux, mais tu prends un risque.",
+stats:[4,5,0,0,-2],
+flags:{negotiatedFamily:true}
+}
+]
+},
 
-Elle n'a pas été cachée pour empêcher quelqu'un de la trouver.
+{
+cat:"TOI-MÊME",
+title:"LA DERNIÈRE DÉCISION",
+date:"DIMANCHE — 23H00",
+story:`Tu regardes les derniers mois de ta vie.
 
-Elle a été cachée pour tester jusqu'où quelqu'un était prêt à aller pour la retrouver.
+Tu as parfois dit oui pour faire plaisir.
+Tu as laissé passer des occasions.
+Tu as parfois blessé des gens.
 
-Le dernier code est constitué du numéro du ticket, du fragment de temps et du nombre trouvé dans le message. »`,
-
- question:"Quel est le code final à six chiffres ?",
-
- answer:["24171596"],
-
- hints:[
-  "Le ticket indiquait 2417.",
-  "Le fragment de temps est 15.",
-  "Le nombre final est 96. Assemble les trois éléments."
- ],
-
- reward:"Le cube s'ouvre. La montre DESTINY apparaît.",
-
- success:"Tu as résolu toute l'enquête."
+Aujourd'hui, une nouvelle possibilité se présente : repartir sur de nouvelles bases.`,
+question:"Comment envisages-tu la suite ?",
+options:[
+{
+title:"PRENDRE TES RESPONSABILITÉS",
+desc:"Tu construis un nouveau départ.",
+effect:"Tu assumes ton passé et tu investis dans ton équilibre.",
+stats:[5,10,5,12,15]
+},
+{
+title:"CONTINUER COMME AVANT",
+desc:"Tu refuses de changer tes habitudes.",
+effect:"Les mêmes difficultés risquent de se répéter.",
+stats:[-5,-10,-5,-5,-12]
+},
+{
+title:"TOUT CHANGER",
+desc:"Tu prends un nouveau départ radical.",
+effect:"Tu gagnes en autonomie, mais tu risques de perdre des relations.",
+stats:[-10,15,-3,3,5]
+}
+]
 }
 
 ];
 
+/* =====================================
+   ÉVÉNEMENTS DU QUOTIDIEN
+===================================== */
 
-/* =========================
-   SAUVEGARDE
-========================= */
+const dailyEvents=[
+{
+day:7,
+title:"UNE FACTURE INATTENDUE",
+text:"Tu reçois une facture de 180 euros que tu avais oubliée.",
+options:[
+{title:"PAYER IMMÉDIATEMENT",desc:"Tu règles la facture.",money:-180,stats:[0,0,0,5,-2]},
+{title:"DEMANDER UN DÉLAI",desc:"Tu demandes un échéancier.",money:0,stats:[0,0,-5,-3,0]},
+{title:"IGNORER LA FACTURE",desc:"Tu repousses le problème.",money:0,stats:[0,0,-15,-10,-5],flag:"ignoredBill"}
+]
+},
+{
+day:10,
+title:"UNE OPPORTUNITÉ",
+text:"Une entreprise te propose un entretien pour un poste intéressant. Mais tu dois te libérer rapidement.",
+options:[
+{title:"ACCEPTER",desc:"Tu prépares ton entretien.",stats:[0,15,0,5,-5],flag:"jobInterview"},
+{title:"REFUSER",desc:"Tu préfères garder ton organisation.",stats:[0,-5,0,0,5]},
+{title:"DEMANDER UN AUTRE CRÉNEAU",desc:"Tu essaies de négocier.",stats:[0,8,0,0,-2]}
+]
+},
+{
+day:14,
+title:"UN AMI DANS LE BESOIN",
+text:"Un proche te demande de lui prêter 150 euros. Il promet de te rembourser rapidement.",
+options:[
+{title:"PRÊTER L'ARGENT",desc:"Tu lui fais confiance.",money:-150,stats:[12,0,-5,8,0],flag:"loanedMoney"},
+{title:"REFUSER POLIMENT",desc:"Tu protèges ton budget.",money:0,stats:[-3,0,5,2,0]},
+{title:"PRÊTER 50 EUROS",desc:"Tu aides selon tes moyens.",money:-50,stats:[5,0,0,5,0]}
+]
+},
+{
+day:18,
+title:"LE RETOUR DE TON PASSÉ",
+text:"Une personne que tu as déçue revient te parler. Elle souhaite obtenir des explications.",
+options:[
+{title:"RECONNAÎTRE TES ERREURS",desc:"Tu assumes tes actes.",stats:[8,0,0,15,0]},
+{title:"TE JUSTIFIER",desc:"Tu expliques ton point de vue.",stats:[0,0,0,-5,0]},
+{title:"IGNORER LE MESSAGE",desc:"Tu refuses la discussion.",stats:[-10,0,0,-12,2]}
+]
+},
+{
+day:22,
+title:"LA DÉPENSE MÉDICALE",
+text:"Tu dois faire face à une dépense imprévue de 120 euros.",
+options:[
+{title:"PAYER",desc:"Tu règles la dépense.",money:-120,stats:[0,0,0,5,-2]},
+{title:"DEMANDER DE L'AIDE",desc:"Tu demandes un soutien à un proche.",money:-40,stats:[5,0,0,-2,0]},
+{title:"REPORTER",desc:"Tu repousses le paiement.",money:0,stats:[0,0,-10,-5,-5]}
+]
+},
+{
+day:26,
+title:"UNE NOUVELLE CHANCE",
+text:"Une nouvelle opportunité se présente. Tu peux reprendre un projet que tu avais abandonné.",
+options:[
+{title:"SAISIR L'OPPORTUNITÉ",desc:"Tu prends un risque pour avancer.",money:-50,stats:[0,18,-5,8,-5]},
+{title:"ATTENDRE",desc:"Tu préfères réfléchir.",stats:[0,-3,0,0,3]},
+{title:"ABANDONNER",desc:"Tu choisis la sécurité.",stats:[0,-10,0,-2,5]}
+]
+}
+];
 
-let state = {
- completed:[],
- time:100,
- trust:50,
- clues:0,
- branch:"",
- hints:{},
- attempts:{},
- finished:false
-};
+/* =====================================
+   OUTILS
+===================================== */
 
-let active=-1;
-let pending=false;
+const $=id=>document.getElementById(id);
 
-const $ = id => document.getElementById(id);
+function clamp(v){
+ return Math.max(0,Math.min(100,v));
+}
 
 function save(){
- localStorage.setItem(
-  "destiny_paris_game",
-  JSON.stringify(state)
- );
+ localStorage.setItem("destiny_life_save",JSON.stringify(state));
 }
 
 function load(){
  try{
-  const s=JSON.parse(
-   localStorage.getItem("destiny_paris_game")
-  );
-
-  if(s && Array.isArray(s.completed)){
-   state={...state,...s};
-  }
+  const s=JSON.parse(localStorage.getItem("destiny_life_save"));
+  if(s && Array.isArray(s.stats))state=s;
  }catch(e){
-  localStorage.removeItem("destiny_paris_game");
+  localStorage.removeItem("destiny_life_save");
  }
 }
 
-function clamp(v,min,max){
- return Math.max(min,Math.min(max,v));
-}
-
-
-/* =========================
-   NAVIGATION
-========================= */
-
 function show(id){
- ["intro","game","ending"].forEach(x=>{
-  $(x).classList.add("hidden");
- });
-
+ ["intro","game","ending"].forEach(x=>$(x).classList.add("hidden"));
  $(id).classList.remove("hidden");
 }
 
+/* =====================================
+   DÉMARRAGE
+===================================== */
+
 function newGame(){
-
- if(state.completed.length>0 && !state.finished){
-  if(!confirm("Recommencer l'enquête ?")){
-   return;
-  }
+ if(state.day>0&&!state.completed){
+  if(!confirm("Recommencer ta partie ? Toute la progression sera perdue."))return;
  }
-
- state={
-  completed:[],
-  time:100,
-  trust:50,
-  clues:0,
-  branch:"",
-  hints:{},
-  attempts:{},
-  finished:false
- };
-
+ state=initialState();
  save();
  show("game");
- updateStats();
- drawMap();
+ renderDay();
 }
 
 function resumeGame(){
  show("game");
- updateStats();
- drawMap();
+ renderDay();
 }
 
 function resetGame(){
- localStorage.removeItem("destiny_paris_game");
-
- state={
-  completed:[],
-  time:100,
-  trust:50,
-  clues:0,
-  branch:"",
-  hints:{},
-  attempts:{},
-  finished:false
- };
-
+ if(!confirm("Effacer la partie et recommencer ?"))return;
+ localStorage.removeItem("destiny_life_save");
+ state=initialState();
  $("resume").classList.add("hidden");
  show("intro");
 }
 
-
-/* =========================
-   CARTE ET DOSSIERS
-========================= */
-
-function drawMap(){
-
- $("mapPanel").classList.remove("hidden");
- $("mission").classList.add("hidden");
-
- const map=$("map");
- map.innerHTML="";
-
- locations.forEach((loc,i)=>{
-
-  const done=state.completed.includes(i);
-
-  const unlocked=
-   i===0 || state.completed.includes(i-1);
-
-  const button=document.createElement("button");
-
-  button.type="button";
-
-  button.className=
-   "place"+
-   (done?" done":"")+
-   (unlocked?"":" locked");
-
-  let status="DOSSIER VERROUILLÉ";
-
-  if(done) status="✓ DOSSIER TERMINÉ";
-  else if(unlocked) status="DOSSIER DISPONIBLE";
-
-  button.innerHTML=`
-   <span class="number">DOSSIER 0${i+1}</span>
-   <h3>${loc.name}</h3>
-   <small>${status}<br>${loc.sub}</small>
-  `;
-
-  button.disabled=!unlocked || done;
-
-  if(unlocked && !done){
-   button.addEventListener("click",function(){
-    openMission(i);
-   });
-  }
-
-  map.appendChild(button);
-
- });
-
- $("bar").style.width=
-  (state.completed.length/5*100)+"%";
-
- $("chapter").textContent=
-  "CHAPITRE "+String(state.completed.length+1).padStart(2,"0");
-
- if(state.completed.length===5){
-  endGame();
- }
-}
-
-
-/* =========================
-   OUVERTURE DES DOSSIERS
-========================= */
-
-function openMission(i){
-
- if(i<0 || i>=missions.length)return;
-
- const unlocked=
-  i===0 || state.completed.includes(i-1);
-
- if(!unlocked){
-  alert("Ce dossier est encore verrouillé.");
-  return;
- }
-
- if(state.completed.includes(i)){
-  alert("Ce dossier est déjà terminé.");
-  return;
- }
-
- active=i;
- pending=false;
-
- const m=missions[i];
-
- $("mapPanel").classList.add("hidden");
- $("mission").classList.remove("hidden");
-
- $("missionLabel").textContent=
-  "DOSSIER 0"+(i+1)+" — PARIS";
-
- $("missionTitle").textContent=m.title;
- $("story").textContent=m.story;
- $("question").textContent=m.question;
-
- $("feedback").textContent="";
- $("feedback").className="feedback";
-
- $("hintBox").classList.add("hidden");
- $("continue").classList.add("hidden");
-
- $("inputArea").classList.remove("hidden");
-
- $("answer").value="";
- $("answer").disabled=false;
-
- $("decisionArea").innerHTML="";
-
- if(m.decision){
-
-  $("inputArea").classList.add("hidden");
-
-  m.decision.forEach((d,j)=>{
-
-   const button=document.createElement("button");
-
-   button.type="button";
-   button.className="choice";
-
-   button.innerHTML=`
-    <strong>${d.title}</strong>
-    <small>${d.desc}</small>
-   `;
-
-   button.addEventListener("click",()=>{
-    selectDecision(j);
-   });
-
-   $("decisionArea").appendChild(button);
-
-  });
-
- }
-
-}
-
-
-/* =========================
-   DÉCISIONS
-========================= */
-
-function selectDecision(j){
-
- if(pending || active!==1)return;
-
- const d=missions[active].decision[j];
-
- pending=true;
-
- state.time=clamp(state.time+d.time,0,100);
- state.trust=clamp(state.trust+d.trust,0,100);
-
- state.branch=j===0?"trust":"verify";
-
- state.clues++;
-
- completeCurrentMission();
-
- $("decisionArea").innerHTML=`
-  <div class="hint">
-   <b>CONSÉQUENCE DE TON CHOIX</b><br><br>
-   ${d.effect}<br><br>
-   ${d.clue}
-  </div>
- `;
-
- $("feedback").className="feedback purple";
- $("feedback").textContent=
-  "Décision enregistrée. Tu ne peux plus revenir en arrière.";
-
- $("continue").classList.remove("hidden");
-
- $("story").textContent+="\n\n"+missions[active].reward;
-
- save();
- updateStats();
-}
-
-
-/* =========================
-   RÉPONSES AUX ÉNIGMES
-========================= */
-
-function normalize(s){
-
- return s
-  .toUpperCase()
-  .normalize("NFD")
-  .replace(/[\u0300-\u036f]/g,"")
-  .replace(/[^A-Z0-9]/g,"")
-  .trim();
-
-}
-
-function validate(){
-
- if(pending || active<0)return;
-
- const m=missions[active];
-
- const value=normalize($("answer").value);
-
- if(!value){
-  $("feedback").className="feedback red";
-  $("feedback").textContent="Entre une réponse.";
-  return;
- }
-
- state.attempts[active]=
-  (state.attempts[active]||0)+1;
-
- const correct=m.answer.some(a=>
-  normalize(a)===value
- );
-
- if(correct){
-
-  pending=true;
-
-  completeCurrentMission();
-
-  $("feedback").className="feedback green";
-
-  $("feedback").textContent=
-   "✓ "+m.success;
-
-  $("answer").disabled=true;
-
-  $("inputArea").classList.add("hidden");
-
-  $("continue").classList.remove("hidden");
-
-  $("story").textContent+=
-   "\n\n"+m.reward;
-
-  save();
-  updateStats();
-
- }else{
-
-  state.time=clamp(state.time-5,0,100);
-  state.trust=clamp(state.trust-3,0,100);
-
-  $("feedback").className="feedback red";
-
-  $("feedback").textContent=
-   "✕ Mauvaise réponse. Tu perds 5 points de temps et 3 de confiance.";
-
-  save();
-  updateStats();
-
- }
-
-}
-
-
-/* =========================
-   VALIDATION D'UN DOSSIER
-========================= */
-
-function completeCurrentMission(){
-
- if(active<0)return;
-
- if(!state.completed.includes(active)){
-  state.completed.push(active);
- }
-
- state.completed.sort((a,b)=>a-b);
-
- save();
- updateStats();
-
-}
-
-
-/* =========================
-   INDICES
-========================= */
-
-function hint(){
-
- if(active<0)return;
-
- const m=missions[active];
-
- const count=state.hints[active]||0;
-
- if(count>=m.hints.length){
-
-  $("hintBox").classList.remove("hidden");
-
-  $("hintBox").textContent=
-   "Tu as utilisé tous les indices disponibles.";
-
-  return;
- }
-
- state.hints[active]=count+1;
-
- state.time=clamp(state.time-8,0,100);
-
- $("hintBox").classList.remove("hidden");
-
- $("hintBox").textContent=
-  "INDICE "+(count+1)+" : "+m.hints[count];
-
- $("feedback").className="feedback red";
-
- $("feedback").textContent=
-  "Un indice te coûte 8 points de temps.";
-
- save();
- updateStats();
-
-}
-
-
-/* =========================
-   RETOUR À LA CARTE
-========================= */
-
-function backToMap(){
-
- if(pending){
-  drawMap();
-  return;
- }
-
- if(confirm("Quitter ce dossier ? Ta progression est conservée.")){
-  drawMap();
- }
-
-}
-
-
-/* =========================
-   SUITE DU JEU
-========================= */
-
-function finishMission(){
-
- if(!pending)return;
-
- if(active===4){
-  endGame();
-  return;
- }
-
- drawMap();
-
-}
-
-
-/* =========================
+/* =====================================
    STATISTIQUES
-========================= */
+===================================== */
 
 function updateStats(){
+ $("stats").innerHTML=state.stats.map((v,i)=>`
+ <div class="stat">
+  <small>${statNames[i]}</small>
+  <strong class="${v<25?"red":v>65?"green":"purple"}">${v}</strong>
+  <div class="bar"><div style="width:${v}%"></div></div>
+ </div>
+ `).join("");
 
- $("time").textContent=state.time;
- $("trust").textContent=state.trust;
- $("clues").textContent=state.clues;
-
- $("time").className=
-  state.time<25?"red":"purple";
-
- $("trust").className=
-  state.trust<25?"red":"green";
-
- $("clues").className="purple";
-
- $("bar").style.width=
-  (state.completed.length/5*100)+"%";
-
+ $("money").textContent=state.money.toLocaleString("fr-FR")+" €";
+ $("money").className=state.money<150?"red":"green";
+ $("pendingCount").textContent=state.pending.length?
+ state.pending.length+" événement(s) en attente":"";
 }
 
+/* =====================================
+   CONSÉQUENCES DIFFÉRÉES
+===================================== */
 
-/* =========================
-   FIN DE L'ENQUÊTE
-========================= */
+function schedule(day,title,text,stats,money=0){
+ state.pending.push({day,title,text,stats,money});
+}
+
+function applyPending(){
+ let messages=[];
+ const due=state.pending.filter(e=>e.day===state.day+1);
+ state.pending=state.pending.filter(e=>e.day!==state.day+1);
+
+ due.forEach(e=>{
+  e.stats.forEach((v,i)=>{
+   state.stats[i]=clamp(state.stats[i]+v);
+  });
+  state.money+=e.money;
+  messages.push(e.title+": "+e.text);
+  state.events++;
+ });
+
+ return messages;
+}
+
+function prepareConsequences(){
+ const f=state.flags;
+ const d=state.day;
+
+ if(d===3&&f.ignoredFriend){
+  schedule(16,"LE RETOUR DE TON AMI",
+  "Ton ami refuse de te rendre un service. Il n'a pas oublié ton absence.",
+  [-12,0,0,-8,0]);
+ }
+
+ if(d===3&&f.delayedFriend){
+  schedule(8,"UN MESSAGE",
+  "Ton ami te rappelle que tu n'as jamais rappelé.",
+  [-6,0,0,-4,0]);
+ }
+
+ if(d===4&&f.boughtShoes){
+  schedule(9,"UNE DÉPENSE OUBLIÉE",
+  "Une facture imprévue arrive alors que ton budget est déjà serré.",
+  [0,0,-10,0,-3],-100);
+ }
+
+ if(d===4&&f.savedMoney){
+  schedule(20,"UNE BONNE SURPRISE",
+  "Ton épargne te permet de faire face à un imprévu.",
+  [0,0,8,0,3]);
+ }
+
+ if(d===5&&f.skippedExam){
+  schedule(11,"LE RÉSULTAT DE L'EXAMEN",
+  "Tu apprends que tu as raté ton examen.",
+  [0,-15,0,-5,-5]);
+ }
+
+ if(d===6&&f.revealedSecret){
+  schedule(13,"LA CONFIDENCE",
+  "Ton ami apprend que tu as révélé son secret.",
+  [-15,0,0,-12,-3]);
+ }
+
+ if(d===7&&f.sharedVideo){
+  schedule(15,"LA VIDÉO CIRCULE",
+  "La personne humiliée découvre ton implication.",
+  [-8,0,0,-12,0]);
+ }
+
+ if(d===10&&f.jobInterview){
+  schedule(17,"LA RÉPONSE DE L'ENTREPRISE",
+  "L'entreprise te propose un contrat.",
+  [0,15,0,8,0],100);
+ }
+
+ if(d===14&&f.loanedMoney){
+  schedule(24,"LE REMBOURSEMENT",
+  "Ton ami te rembourse une partie de l'argent prêté.",
+  [5,0,5,5,0],100);
+ }
+
+ if(d===14&&f.ignoredBill){
+  schedule(21,"PÉNALITÉS",
+  "La facture ignorée entraîne des frais supplémentaires.",
+  [0,0,-15,-5,-5],-50);
+ }
+
+ if(d===6&&f.familyFirst){
+  schedule(25,"UN SOUTIEN",
+  "Ta famille te propose son aide pour un projet important.",
+  [10,8,0,8,5]);
+ }
+
+ if(d===6&&f.careerOpportunity){
+  schedule(19,"LE NOUVEAU CONTRAT",
+  "L'opportunité professionnelle commence à porter ses fruits.",
+  [0,12,10,5,-3]);
+ }
+}
+
+/* =====================================
+   AFFICHAGE DES JOURNÉES
+===================================== */
+
+function renderDay(){
+ if(state.day>=30){
+  endGame();
+  return;
+ }
+
+ answered=false;
+ updateStats();
+
+ const number=state.day+1;
+ $("dayLabel").textContent="JOUR "+String(number).padStart(2,"0")+" / 30";
+ $("progressBar").style.width=(state.day/30*100)+"%";
+
+ $("feedback").classList.add("hidden");
+ $("nextBtn").classList.add("hidden");
+
+ let daily=dailyEvents.find(e=>e.day===number);
+ let scenario=scenarios[state.day%scenarios.length];
+
+ let title=scenario.title;
+ let story=scenario.story;
+ let category=scenario.cat;
+ let question=scenario.question;
+ let options=scenario.options;
+
+ if(daily){
+  title=daily.title;
+  story=daily.text;
+  category="IMPRÉVU";
+  question="Comment réagis-tu ?";
+  options=daily.options.map(o=>({
+   title:o.title,
+   desc:o.desc,
+   effect:o.desc,
+   stats:o.stats,
+   money:o.money||0,
+   flags:o.flag?{[o.flag]:true}:{}
+  }));
+ }
+
+ $("category").textContent=category;
+ $("eventTitle").textContent=title;
+ $("eventDate").textContent="JOUR "+number;
+ $("eventNumber").textContent="ÉVÉNEMENT "+String(number).padStart(2,"0");
+ $("story").textContent=story;
+ $("question").textContent=question;
+
+ $("choices").innerHTML="";
+ options.forEach((o,i)=>{
+  let b=document.createElement("button");
+  b.className="choice";
+  b.innerHTML=`<strong>${String.fromCharCode(65+i)} — ${o.title}</strong><small>${o.desc}</small>`;
+  b.onclick=()=>choose(i,options);
+  $("choices").appendChild(b);
+ });
+
+ $("gameStatus").textContent="TES DÉCISIONS SONT DÉFINITIVES.";
+}
+
+/* =====================================
+   CHOIX DU JOUEUR
+===================================== */
+
+function choose(index,options){
+ if(answered)return;
+ answered=true;
+
+ const option=options[index];
+ const previousMoney=state.money;
+
+ option.stats.forEach((v,i)=>{
+  state.stats[i]=clamp(state.stats[i]+v);
+ });
+
+ state.money+=option.money||0;
+ state.money=Math.max(0,state.money);
+
+ if(option.flags)Object.assign(state.flags,option.flags);
+
+ prepareConsequences();
+
+ const delayed=applyPending();
+ state.day++;
+ state.events++;
+
+ state.history.push({
+  day:state.day,
+  title:$("eventTitle").textContent,
+  choice:option.title,
+  effect:option.effect
+ });
+
+ let changes=option.stats.map((v,i)=>{
+  if(v===0)return "";
+  return statNames[i]+" "+(v>0?"+":"")+v;
+ }).filter(Boolean);
+
+ let message=`<div class="tag">DÉCISION ENREGISTRÉE</div>
+ <h3>${option.title}</h3>
+ <p>${option.effect}</p>
+ <p><strong>Conséquences immédiates :</strong><br>
+ ${changes.length?changes.join(" · "):"Aucune modification de statistiques."}
+ </p>`;
+
+ if(option.money){
+  message+=`<p><strong>Argent :</strong> ${option.money>0?"+":""}${option.money} €</p>`;
+ }
+
+ if(delayed.length){
+  message+=`<p class="gold"><strong>CONSÉQUENCES DE TES ANCIENS CHOIX</strong><br>${delayed.join("<br>")}</p>`;
+ }
+
+ let crisis=checkDefeat();
+
+ if(crisis){
+  message+=`<p class="red"><strong>ÉLIMINATION — ${crisis}</strong></p>`;
+  state.eliminated=true;
+  state.reason=crisis;
+ }
+
+ $("choices").querySelectorAll("button").forEach(b=>b.disabled=true);
+ $("feedback").innerHTML=message;
+ $("feedback").classList.remove("hidden");
+ $("feedback").classList.toggle("danger",!!crisis);
+ $("feedback").classList.toggle("success",!crisis);
+
+ $("nextBtn").classList.remove("hidden");
+ $("nextBtn").textContent=crisis?"VOIR MON VERDICT →":"CONTINUER →";
+
+ if(crisis){
+  $("nextBtn").onclick=endGame;
+ }
+
+ updateStats();
+ save();
+}
+
+/* =====================================
+   CONDITIONS DE DÉFAITE
+===================================== */
+
+function checkDefeat(){
+ const names=[
+  "Relations",
+  "Avenir",
+  "Finances",
+  "Confiance",
+  "Bien-être"
+ ];
+
+ const critical=state.stats.findIndex(v=>v<=0);
+
+ if(critical>=0){
+  return names[critical]+" à zéro. Ta situation est devenue critique.";
+ }
+
+ if(state.money<0){
+  return "Tu ne peux plus faire face à tes dépenses.";
+ }
+
+ if(state.stats[2]<=5&&state.money<100){
+  return "Ta situation financière est devenue insoutenable.";
+ }
+
+ if(state.stats[4]<10&&state.stats[3]<10){
+  return "Tu as perdu tous tes repères et ton équilibre.";
+ }
+
+ return null;
+}
+
+/* =====================================
+   JOUR SUIVANT
+===================================== */
+
+function nextDay(){
+ if(state.eliminated){
+  endGame();
+  return;
+ }
+
+ $("nextBtn").classList.add("hidden");
+ renderDay();
+}
+
+/* =====================================
+   CALCUL DU SCORE FINAL
+===================================== */
+
+function calculateScore(){
+ const weights=[1.1,1.3,1.1,1,1.2];
+ let total=0;
+
+ state.stats.forEach((v,i)=>{
+  total+=v*weights[i];
+ });
+
+ let financialBonus=Math.min(100,state.money/10);
+ total+=financialBonus;
+
+ return Math.round(total/5);
+}
 
 function endGame(){
-
- state.finished=true;
-
+ state.completed=true;
  save();
 
  show("ending");
 
- let title="TU AS RÉUSSI.";
+ const score=calculateScore();
+ let title,text;
 
- let text=
- "Tu as retrouvé la montre DESTINY. Mais ton parcours a été marqué par tes décisions. Chaque choix a ouvert une porte et en a fermé une autre. La montre symbolise cette idée : tu ne peux pas contrôler toutes les conséquences, mais tu peux choisir d'avancer.";
-
- if(state.trust<25){
-  title="LA VÉRITÉ A UN PRIX.";
-  text+=" Tu as perdu la confiance de plusieurs personnes au cours de ton enquête.";
+ if(state.eliminated){
+  title="TU AS PERDU.";
+  text="Ton parcours s'est arrêté avant le trentième jour. Certaines conséquences sont devenues impossibles à rattraper. "+state.reason;
+ }else if(score>=85){
+  title="VICTOIRE EXCEPTIONNELLE.";
+  text="Tu as réussi à construire une vie remarquable. Tu as su gérer tes relations, ton avenir et tes finances malgré les difficultés.";
+ }else if(score>=70){
+  title="VICTOIRE.";
+  text="Tu as réussi ton expérience. Tu as commis des erreurs, mais tu as su préserver l'essentiel.";
+ }else if(score>=50){
+  title="RÉUSSITE FRAGILE.";
+  text="Tu as terminé les 30 jours, mais ton équilibre reste fragile. Plusieurs décisions ont eu un coût important.";
+ }else if(score>=30){
+  title="ÉCHEC.";
+  text="Tu as terminé ton parcours, mais plusieurs aspects de ta vie se sont dégradés. Il sera difficile de repartir.";
+ }else{
+  title="GRAND ÉCHEC.";
+  text="Tes décisions ont profondément fragilisé ta situation. Ton parcours est loin de tes objectifs initiaux.";
  }
 
- if(state.time===0){
-  title="LE TEMPS EST ÉCOULÉ.";
-  text+=" Tu as terminé l'enquête, mais tu as perdu tout ton temps disponible.";
- }
+ $("endTitle").textContent=title;
+ $("endText").textContent=text;
 
- if(state.time>=70 && state.trust>=60){
-  title="UN PARCOURS EXCEPTIONNEL.";
-  text+=" Tu as su faire preuve de réflexion et de discernement.";
- }
+ $("endStats").innerHTML=state.stats.map((v,i)=>`
+ <div class="stat">
+  <small>${statNames[i]}</small>
+  <strong class="${v<25?"red":v>65?"green":"purple"}">${v}</strong>
+ </div>
+ `).join("");
 
- $("endSubtitle").textContent=title;
- $("endStory").textContent=text;
+ $("endMoney").textContent=state.money+" €";
+ $("endChoices").textContent=state.history.length;
+ $("endEvents").textContent=state.events;
+ $("endScore").textContent=score+"/100";
 
- $("endTime").textContent=state.time;
- $("endTrust").textContent=state.trust;
- $("endClues").textContent=state.clues;
+ $("history").innerHTML=state.history.map(h=>`
+ <div class="result-row">
+  <span>Jour ${h.day} — ${h.title}</span>
+  <strong>${h.choice}</strong>
+ </div>
+ `).join("");
 
+ $("progressBar").style.width="100%";
+ show("ending");
 }
 
-
-/* =========================
+/* =====================================
    INITIALISATION
-========================= */
+===================================== */
 
 load();
 
-if(state.finished){
-
- show("ending");
-
- $("endSubtitle").textContent="ENQUÊTE TERMINÉE";
-
- $("endStory").textContent=
-  "Tu as déjà terminé cette enquête. Recommence pour tenter un autre parcours.";
-
- $("endTime").textContent=state.time;
- $("endTrust").textContent=state.trust;
- $("endClues").textContent=state.clues;
-
-}else if(state.completed.length>0){
-
+if(state.completed){
+ $("resume").classList.add("hidden");
+}else if(state.day>0){
  $("resume").classList.remove("hidden");
-
 }
 
-$("answer").addEventListener("keydown",function(e){
-
- if(e.key==="Enter"){
-  validate();
- }
-
-});
+if(state.eliminated){
+ show("ending");
+}else if(state.day>0&&!state.completed){
+ show("intro");
+}
 
 </script>
-
 </body>
 </html>
+
